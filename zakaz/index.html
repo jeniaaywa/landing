@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лендинг под ключ — Евгения Ходунова</title>
+<meta name="description" content="Лендинг под ключ: беседа, смысл и позиционирование, дизайн, сборка и запуск. Для частных специалистов, малого бизнеса и небольших проектов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e9;
+  --paper2:#efe8da;
+  --ink:#21221e;
+  --coral:#d4553a;
+  --mango:#e0a03c;
+  --sage:#6d8455;
+  --line:rgba(33,34,30,.16);
+  --sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;
+  background:
+    repeating-linear-gradient(0deg,rgba(33,34,30,.022) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(33,34,30,.016) 0 1px,transparent 1px 5px);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto;position:relative;z-index:2}
+
+/* header */
+.top{
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+  background:rgba(246,242,233,.82);border-bottom:1px solid var(--line);
+}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo span{color:var(--coral)}
+.top a.cta-mini{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);
+  padding:10px 18px;border-radius:999px;transition:.2s;white-space:nowrap;
+}
+.top a.cta-mini:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(36px,5vw,64px);position:relative;overflow:hidden}
+.hero-ghost{
+  position:absolute;left:50%;top:9%;transform:translateX(-50%);
+  font-weight:800;font-size:clamp(88px,16vw,232px);line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.3px rgba(33,34,30,.10);white-space:nowrap;pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2}
+.kick{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);font-weight:600}
+h1{
+  font-size:clamp(38px,7.2vw,96px);line-height:.95;letter-spacing:-.04em;font-weight:800;
+  margin:18px 0 0;max-width:15ch;
+}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--coral);letter-spacing:-.02em}
+.hero-sub{
+  margin-top:24px;max-width:52ch;font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:rgba(33,34,30,.78);
+}
+.hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;background:var(--coral);color:#fff;
+  padding:18px 30px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.04em;
+  transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 18px 34px -20px rgba(212,85,58,.95);
+}
+.btn svg{width:20px;height:20px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px);background:#c2482e}
+.btn:hover svg{transform:translateX(4px)}
+.hero-note{font-size:13px;color:rgba(33,34,30,.55);max-width:26ch;line-height:1.45}
+
+/* marquee strip */
+.strip{
+  background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;position:relative;z-index:2;
+}
+.strip-track{
+  display:flex;gap:34px;white-space:nowrap;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  animation:mq 30s linear infinite;will-change:transform;
+}
+.strip-track b{color:var(--mango);font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.blk{padding:clamp(52px,7vw,96px) 0;position:relative;z-index:2}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,46px)}
+.sec-num{font-size:12px;letter-spacing:.2em;color:var(--coral);font-weight:600}
+h2{font-size:clamp(28px,4.2vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:800;max-width:18ch}
+h2 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--coral)}
+.sec-sub{max-width:38ch;font-size:14.5px;color:rgba(33,34,30,.66);line-height:1.6}
+
+/* для кого */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.who-item{padding:26px 26px 26px 0;border-bottom:1px solid var(--line);position:relative}
+.who-item:not(:nth-child(3n)){border-right:1px solid var(--line);padding-right:26px}
+.who-item:nth-child(3n+2),.who-item:nth-child(3n){padding-left:26px}
+.who-item b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+.who-item p{font-size:13.5px;line-height:1.55;color:rgba(33,34,30,.66)}
+.who-item span{position:absolute;right:14px;top:22px;font-size:11px;letter-spacing:.18em;color:rgba(33,34,30,.28)}
+
+/* шаги */
+.steps{border-top:1px solid var(--line)}
+.step{
+  display:grid;grid-template-columns:80px 1fr;gap:clamp(14px,3vw,40px);
+  padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid var(--line);align-items:start;
+}
+.step-n{font-size:13px;letter-spacing:.14em;color:var(--coral);font-weight:600;padding-top:5px}
+.step h3{font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em;font-weight:700;line-height:1.15}
+.step p{margin-top:8px;font-size:14.5px;line-height:1.6;color:rgba(33,34,30,.7);max-width:62ch}
+.step-tag{
+  display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage);border:1px solid rgba(109,132,85,.4);border-radius:999px;padding:4px 10px;
+}
+
+/* что входит */
+.incl{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,64px);align-items:start}
+.incl-list{list-style:none;border-top:1px solid var(--line)}
+.incl-list li{
+  display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5;
+}
+.incl-list li::before{
+  content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:50%;background:var(--coral);
+}
+.incl-card{background:var(--paper2);border:1px dashed rgba(33,34,30,.32);padding:clamp(22px,3vw,34px);transform:rotate(-.8deg)}
+.incl-card h3{font-size:clamp(20px,2.4vw,28px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.incl-card p{font-size:14px;line-height:1.6;color:rgba(33,34,30,.72)}
+.incl-card .mini{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:rgba(33,34,30,.55)}
+
+/* финал */
+.final{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.final::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 60% at 80% 10%,rgba(224,160,60,.16),transparent 65%);
+}
+.final .wrap{position:relative;z-index:2}
+.final h2{max-width:16ch;color:var(--paper)}
+.final h2 em{color:var(--mango)}
+.final p{color:rgba(246,242,233,.72);max-width:46ch;margin-top:18px;font-size:15.5px;line-height:1.65}
+.final .btn{background:var(--mango);color:var(--ink);box-shadow:none;margin-top:30px}
+.final .btn:hover{background:#f0b355}
+.contacts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(246,242,233,.16)}
+.contacts a{font-size:15px;letter-spacing:.01em;border-bottom:1px solid rgba(246,242,233,.3);padding-bottom:2px;transition:.2s}
+.contacts a:hover{color:var(--mango);border-color:var(--mango)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(246,242,233,.45);margin-top:44px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sticky mobile cta */
+.sticky-cta{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:14px 20px;
+  align-items:center;justify-content:space-between;gap:12px;font-size:14px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7);
+}
+.sticky-cta b{color:var(--mango)}
+
+@media(max-width:900px){
+  .who{grid-template-columns:1fr 1fr}
+  .who-item:nth-child(3n){border-right:1px solid var(--line)}
+  .incl{grid-template-columns:1fr}
+  .incl-card{transform:none}
+  .step{grid-template-columns:52px 1fr}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .who{grid-template-columns:1fr}
+  .who-item,.who-item:nth-child(3n+2),.who-item:nth-child(3n){padding-left:0;padding-right:0;border-right:none!important}
+  .who-item span{display:none}
+  .hero-row{gap:14px}
+  .btn{width:100%;justify-content:center}
+  .sticky-cta{display:flex}
+  .final .wrap{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .strip-track{animation:none}
+}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="logo">ЕХ<span>.</span> лендинги</div>
+    <a class="cta-mini" href="#contact">Обсудить</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="hero">
+  <div class="hero-ghost" aria-hidden="true">ЛЕНДИНГ</div>
+  <div class="wrap">
+    <p class="kick">под ключ · от разговора до запуска</p>
+    <h1>Своя страница — <em>красиво</em> и без вашего участия в технической части</h1>
+    <p class="hero-sub">Вы рассказываете, что делаете и для кого. Я собираю из этого страницу: смысл, тексты, дизайн, вёрстку и запуск. Вам не нужно разбираться в конструкторах, доменах и вёрстке — и не нужно писать тексты о себе.</p>
+    <div class="hero-row">
+      <a class="btn" href="#contact">
+        <span>Обсудить лендинг</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="hero-note">Для частных специалистов, небольших студий, магазинов и малого бизнеса — любого, кому нужна своя страница.</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>беседа</span><b>·</b><span>смысл и утп</span><b>·</b><span>дизайн</span><b>·</b><span>вёрстка</span><b>·</b><span>запуск</span><b>·</b><span>домен и хостинг</span><b>·</b>
+    <span>беседа</span><b>·</b><span>смысл и утп</span><b>·</b><span>дизайн</span><b>·</b><span>вёрстка</span><b>·</b><span>запуск</span><b>·</b><span>домен и хостинг</span><b>·</b>
+  </div>
+</div>
+
+<!-- 2 -->
+<section class="blk" id="who">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <div>
+        <p class="sec-num">01 / кому</p>
+        <h2>Вы эксперт в своём деле. <em>Не в сайтах.</em></h2>
+      </div>
+      <p class="sec-sub">Страница нужна почти всем, у кого есть дело и нет времени на «сделать себе сайт». Это нормально — этим и занимаются другие люди.</p>
+    </div>
+    <div class="who">
+      <div class="who-item rv"><span>01</span><b>Частный специалист</b><p>Мастер, преподаватель, консультант, врач, юрист — тот, к кому приходят по рекомендации.</p></div>
+      <div class="who-item rv"><span>02</span><b>Небольшая студия</b><p>Два-три человека, которым нужна внятная страница вместо переписки в мессенджерах.</p></div>
+      <div class="who-item rv"><span>03</span><b>Магазин или производство</b><p>Когда товар есть, а показать его негде — кроме маркетплейса и соцсетей.</p></div>
+      <div class="who-item rv"><span>04</span><b>Проект «на вырост»</b><p>Нужно проверить идею, собрать заявки и понять, стоит ли вкладываться дальше.</p></div>
+      <div class="who-item rv"><span>05</span><b>Личная страница</b><p>Просто чтобы было куда отправить человека: кто вы, что делаете, как связаться.</p></div>
+      <div class="who-item rv"><span>06</span><b>Малый бизнес</b><p>Когда сайта нет, а конкуренты уже находятся в поиске и по ссылке из соцсетей.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="blk" id="how">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <div>
+        <p class="sec-num">02 / как проходит</p>
+        <h2>Пять шагов, <em>без вашей головной боли</em></h2>
+      </div>
+      <p class="sec-sub">Ваше участие — один разговор и пара уточнений по ходу. Всё остальное беру на себя.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="step-n">01</div>
+        <div>
+          <h3>Разговор</h3>
+          <p>40–60 минут: чем занимаетесь, кто ваши клиенты, что они должны сделать на странице. Без анкет на двадцать вопросов — обычная беседа, из которой я вытаскиваю смысл.</p>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">02</div>
+        <div>
+          <h3>Смысл и УТП</h3>
+          <p>Формулирую, чем вы отличаетесь и почему вас выбирают. Собираю структуру: что человек видит первым, что читает дальше и в какой момент пишет вам.</p>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">03</div>
+        <div>
+          <h3>Дизайн</h3>
+          <p>Визуальный язык под вашу сферу и характер: типографика, цвет, фото и графика. Не шаблон с конструктора — страница, которую не стыдно отправить.</p>
+          <span class="step-tag">по желанию — архетипический разбор тона</span>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">04</div>
+        <div>
+          <h3>Сборка</h3>
+          <p>Вёрстка, мобильная версия, формы и кнопки. Проверяю на телефоне и в разных браузерах, чтобы всё работало, а не только выглядело.</p>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="step-n">05</div>
+        <div>
+          <h3>Запуск</h3>
+          <p>Домен, хостинг, подключение почты и базовой аналитики. Показываю, как смотреть заявки и что делать дальше. Две итерации правок входят.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="blk" id="what">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <div>
+        <p class="sec-num">03 / что входит</p>
+        <h2>Всё, чтобы страница <em>жила и работала</em></h2>
+      </div>
+      <p class="sec-sub">Цель выбираем на первом разговоре: заявка, звонок, запись — или просто знакомство с вами. Иногда продавать не нужно, нужно, чтобы вас нашли и поняли.</p>
+    </div>
+    <div class="incl">
+      <ul class="incl-list rv">
+        <li>Беседа и сбор смыслов — что говорите вы и что нужно услышать клиенту</li>
+        <li>Позиционирование и УТП</li>
+        <li>Структура страницы и тексты</li>
+        <li>Дизайн и подбор изображений</li>
+        <li>Вёрстка и адаптив под телефон</li>
+        <li>Формы, кнопки, ссылки на мессенджеры</li>
+        <li>Домен, хостинг, SSL, почта</li>
+        <li>Базовая аналитика и подключение к поиску</li>
+        <li>Две итерации правок после показа</li>
+      </ul>
+      <div class="incl-card rv">
+        <h3>Сколько это стоит</h3>
+        <p>Зависит от объёма: одна страница с текстами или несколько экранов с каталогом — разная работа. Называю стоимость после разговора, до начала работы, без «плюс ещё вот это» по ходу.</p>
+        <p class="mini">Оплата по этапам. Срок — от недели, зависит от того, как быстро собираются материалы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="blk final" id="contact">
+  <div class="wrap">
+    <p class="sec-num" style="color:var(--mango)">04 / начнём</p>
+    <h2 style="margin-top:14px">Каждый может себе <em>позволить лендинг</em></h2>
+    <p>Напишите пару слов о деле — отвечу и скажу, что реально нужно именно вам. Если страница вам не нужна, тоже скажу: это дешевле, чем делать её зря.</p>
+    <a class="btn" href="mailto:akimi@ya.ru?subject=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87">
+      <span>Написать про лендинг</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="contacts">
+      <a href="mailto:akimi@ya.ru">akimi@ya.ru</a>
+      <a href="tel:+79175120401">+7 917 512-04-01</a>
+      <a href="https://t.me/jeniajeia" target="_blank" rel="noopener">@jeniajeia</a>
+    </div>
+    <div class="foot">
+      <span>Евгения Ходунова · 2026</span>
+      <a href="../index.html">← на основную страницу</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="sticky-cta" href="#contact"><span>Нужен лендинг? <b>Напишите</b></span><span>→</span></a>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e, i) => { e.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(e); });
+  // страховка: если наблюдатель не сработал (фоновая вкладка, старый браузер) — показываем всё
+  setTimeout(() => els.forEach(e => e.classList.add('in')), 2600);
+})();
+</script>
+</body>
+</html>
