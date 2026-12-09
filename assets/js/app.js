@@ -155,6 +155,30 @@
   }
 
   /* ---------- 8. горизонтальные ленты ---------- */
+  // боковые кнопки для ленты кейсов
+  (() => {
+    const rail = document.getElementById('rail');
+    if (!rail) return;
+    const shell = rail.closest('.rail-shell');
+    if (!shell) return;
+    const prev = shell.querySelector('.rail-prev');
+    const next = shell.querySelector('.rail-next');
+    const step = () => {
+      const card = rail.querySelector('.case');
+      return card ? card.getBoundingClientRect().width + 18 : 420;
+    };
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft >= max;
+    };
+    prev && prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next && next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+
   ['rail', 'prints'].forEach((id) => {
     const rail = document.getElementById(id);
     if (!rail) return;
@@ -293,6 +317,7 @@
     const adPanel = adEl ? adEl.querySelector('.ad-panel') : null;
     const adCopy = adEl ? adEl.querySelector('.ad-copy') : null;
     const adClose = adEl ? adEl.querySelector('.ad-close') : null;
+    const gas = [...document.querySelectorAll('.ga')];
     if (adClose) {
       adClose.addEventListener('click', () => {
         adEl.classList.add('ad--off');
@@ -336,6 +361,14 @@
           adPanel.style.setProperty('--adz', (1 + 0.18 * e).toFixed(3));
           adPanel.style.setProperty('--adr', (e * 26).toFixed(1) + 'px');
           if (adCopy) adCopy.style.opacity = Math.max(0, 1 - Math.max(0, (p - 0.34) / 0.42)).toFixed(2);
+        }
+        // арт-объекты в GROWTH: вращаются по мере прокрутки
+        if (gas.length) {
+          const sy = window.scrollY;
+          gas.forEach(el => {
+            const sp = parseFloat(el.dataset.sp || '.05');
+            el.style.setProperty('--rot', (sy * sp).toFixed(1) + 'deg');
+          });
         }
         // портреты в блоке 11: из центра к краям по мере прокрутки
         if (mindSec && mcs.length) {
