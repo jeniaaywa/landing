@@ -154,6 +154,33 @@
     });
   }
 
+  /* ---------- 11. закрытие рекламной врезки ---------- */
+  (() => {
+    const sec = document.getElementById('arch-order');
+    if (!sec) return;
+    const btn = sec.querySelector('.aa-close');
+    const KEY = 'adarch-closed';
+    const hideNow = () => { sec.style.display = 'none'; };
+    try { if (sessionStorage.getItem(KEY) === '1') { hideNow(); return; } } catch (e) {}
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const h = sec.offsetHeight;
+      sec.style.height = h + 'px';
+      sec.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        sec.style.transition = 'height .45s cubic-bezier(.4,0,.2,1),opacity .3s ease,padding .45s ease';
+        sec.style.height = '0px';
+        sec.style.opacity = '0';
+        sec.style.paddingTop = '0';
+        sec.style.paddingBottom = '0';
+        sec.style.borderTopWidth = '0';
+        sec.style.borderBottomWidth = '0';
+      });
+      setTimeout(hideNow, 520);
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  })();
+
   /* ---------- 10. свёрнутый технический профиль ---------- */
   (() => {
     const box = document.getElementById('techCollapse');
