@@ -10,36 +10,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6f2e9;
-  --paper2:#efe8da;
-  --ink:#21221e;
+  --paper:#e8eaec;
+  --paper2:#dcdfe2;
+  --ink:#1e2124;
   --coral:#d4553a;
   --mango:#e0a03c;
   --sage:#6d8455;
-  --line:rgba(33,34,30,.16);
+  --line:rgba(30,33,36,.17);
   --sans:'Manrope',system-ui,-apple-system,sans-serif;
   --serif:'Playfair Display',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  background:linear-gradient(180deg,#eceeef 0%,#e6e9eb 55%,#dfe3e6 100%);color:var(--ink);font-family:var(--sans);
   font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;
-  background:
-    repeating-linear-gradient(0deg,rgba(33,34,30,.022) 0 1px,transparent 1px 4px),
-    repeating-linear-gradient(90deg,rgba(33,34,30,.016) 0 1px,transparent 1px 5px);
-}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background:repeating-linear-gradient(0deg,rgba(28,32,36,.014) 0 1px,transparent 1px 4px)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1160px,calc(100% - 48px));margin:0 auto;position:relative;z-index:2}
 
+
+/* фактуры фона: у каждого блока своя */
+:root{
+  --tex-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)' opacity='0.34'/%3E%3C/svg%3E");
+  --tex-concrete:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23c)' opacity='0.62'/%3E%3C/svg%3E");
+  --tex-brushed:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 1.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23b)' opacity='0.16'/%3E%3C/svg%3E");
+}
+.hero{background-image:var(--tex-paper),linear-gradient(180deg,#eceeef 0%,#e7eaec 100%);background-blend-mode:multiply,normal}
+#who{background-image:var(--tex-concrete),radial-gradient(120% 90% at 18% 12%,rgba(255,255,255,.55),transparent 60%),linear-gradient(180deg,#e4e7e9 0%,#dde1e4 100%);background-blend-mode:multiply,normal,normal}
+#how{background-image:var(--tex-paper),linear-gradient(180deg,#e9ebed 0%,#e3e7e9 100%);background-blend-mode:multiply,normal}
+#what{background-image:var(--tex-brushed),linear-gradient(180deg,#e6e9eb 0%,#e0e4e7 100%);background-blend-mode:multiply,normal}
+
 /* header */
 .top{
   position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
-  background:rgba(246,242,233,.82);border-bottom:1px solid var(--line);
+  background:rgba(232,234,236,.86);border-bottom:1px solid var(--line);
 }
 .top-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font-weight:800;font-size:19px;letter-spacing:-.03em}
@@ -61,7 +69,7 @@ a{color:inherit;text-decoration:none}
 .kick{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);font-weight:600}
 h1{
   font-size:clamp(38px,7.2vw,96px);line-height:.95;letter-spacing:-.04em;font-weight:800;
-  margin:18px 0 0;max-width:15ch;
+  margin:18px 0 0;max-width:19ch;
 }
 h1 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--coral);letter-spacing:-.02em}
 .hero-sub{
@@ -204,7 +212,7 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--cor
   <div class="hero-ghost" aria-hidden="true">ЛЕНДИНГ</div>
   <div class="wrap">
     <p class="kick">под ключ · от разговора до запуска</p>
-    <h1>Своя страница — <em>красиво</em> и без вашего участия в технической части</h1>
+    <h1>Своя страница — <em>красиво</em><br>и без вашего участия<br>в технической части</h1>
     <p class="hero-sub">Вы рассказываете, что делаете и для кого. Я собираю из этого страницу: смысл, тексты, дизайн, вёрстку и запуск. Вам не нужно разбираться в конструкторах, доменах и вёрстке — и не нужно писать тексты о себе.</p>
     <div class="hero-row">
       <a class="btn" href="#contact">
