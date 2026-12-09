@@ -911,7 +911,7 @@ html.no-fx .scan{display:none}
 /* ---------- кнопка наверх ---------- */
 .totop{
   position:fixed;right:26px;bottom:26px;z-index:56;
-  width:52px;height:52px;border-radius:50%;
+  width:58px;height:58px;border-radius:50%;
   border:1px solid var(--line);background:rgba(246,242,233,.92);color:var(--ink);
   backdrop-filter:blur(10px);cursor:pointer;font-size:17px;line-height:1;
   display:flex;align-items:center;justify-content:center;
@@ -919,7 +919,10 @@ html.no-fx .scan{display:none}
   transition:opacity .35s var(--ease),transform .35s var(--ease),background .25s,color .25s,border-color .25s;
 }
 .totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:26px;height:26px;display:block}
 .totop:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.totop:hover svg{transform:translateY(-2px)}
+.totop svg{transition:transform .2s}
 .topbar.dark ~ * .totop, body.dark-zone .totop{background:rgba(38,39,31,.88);color:var(--paper);border-color:rgba(246,242,233,.28)}
 
 /* reveal */
