@@ -154,6 +154,97 @@
     });
   }
 
+  /* ---------- 10. свёрнутый технический профиль ---------- */
+  (() => {
+    const box = document.getElementById('techCollapse');
+    const btn = document.querySelector('.tech-toggle');
+    if (!box || !btn) return;
+    const label = btn.querySelector('span');
+    btn.addEventListener('click', () => {
+      const open = box.classList.toggle('is-open');
+      box.classList.toggle('is-collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'Свернуть' : 'Показать полностью';
+    });
+  })();
+
+  /* ---------- 9. колесо архетипов ---------- */
+  (() => {
+    const host = document.getElementById('archWheel');
+    if (!host) return;
+    const A = [
+      { n: 'Невинный',  d: 'рай, простота, безопасность', b: 'Coca-Cola · Dove · Aveeno' },
+      { n: 'Свой парень', d: 'принадлежность, равенство', b: "IKEA · Levi's · Avito" },
+      { n: 'Герой',     d: 'доказать себя делом', b: 'Nike · FedEx · Сбер' },
+      { n: 'Бунтарь',   d: 'освобождение, слом правил', b: 'Harley-Davidson · Diesel' },
+      { n: 'Искатель',  d: 'свобода и открытие', b: 'Jeep · Patagonia · Airbnb' },
+      { n: 'Творец',    d: 'создать нечто ценное', b: 'Lego · Adobe · Canva' },
+      { n: 'Правитель', d: 'контроль и порядок', b: 'Rolex · Mercedes-Benz' },
+      { n: 'Маг',       d: 'понять и преобразить', b: 'Apple · Dyson · Tesla' },
+      { n: 'Любовник',  d: 'близость и чувственность', b: 'Chanel · Magnum' },
+      { n: 'Шут',       d: 'радость момента', b: "M&M's · Old Spice · Duolingo" },
+      { n: 'Мудрец',    d: 'истина и понимание', b: 'Google · BBC · TED' },
+      { n: 'Заботливый', d: 'защитить других', b: 'Volvo · Johnson & Johnson' }
+    ];
+    const NS = 'http://www.w3.org/2000/svg';
+    const cx = 300, cy = 300, ro = 268, ri = 198, rl = 233;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 600 600');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Двенадцать архетипов бренда');
+    const ring = document.createElementNS(NS, 'circle');
+    ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', ro + 18);
+    ring.setAttribute('class', 'arch-ring');
+    svg.appendChild(ring);
+    const ring2 = document.createElementNS(NS, 'circle');
+    ring2.setAttribute('cx', cx); ring2.setAttribute('cy', cy); ring2.setAttribute('r', ri - 12);
+    ring2.setAttribute('class', 'arch-ring2');
+    svg.appendChild(ring2);
+
+    const nameEl = document.getElementById('archName');
+    const desEl = document.getElementById('archDesire');
+    const brEl = document.getElementById('archBrands');
+    const ghost = document.getElementById('archGhost');
+    const secs = [], lbls = [];
+    const setActive = (i) => {
+      secs.forEach((s2, k) => s2.classList.toggle('on', k === i));
+      lbls.forEach((l, k) => l.classList.toggle('on', k === i));
+      nameEl.textContent = A[i].n;
+      desEl.textContent = A[i].d;
+      brEl.textContent = A[i].b;
+      if (ghost) ghost.textContent = A[i].n.toUpperCase();
+    };
+
+    A.forEach((a, i) => {
+      const a0 = (-90 + i * 30) * Math.PI / 180, a1 = (-90 + (i + 1) * 30) * Math.PI / 180;
+      const x0 = cx + ro * Math.cos(a0), y0 = cy + ro * Math.sin(a0);
+      const x1 = cx + ro * Math.cos(a1), y1 = cy + ro * Math.sin(a1);
+      const x2 = cx + ri * Math.cos(a1), y2 = cy + ri * Math.sin(a1);
+      const x3 = cx + ri * Math.cos(a0), y3 = cy + ri * Math.sin(a0);
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', `M${x0.toFixed(1)},${y0.toFixed(1)} A${ro},${ro} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} A${ri},${ri} 0 0 0 ${x3.toFixed(1)},${y3.toFixed(1)} Z`);
+      path.setAttribute('class', 'arch-sec');
+      path.setAttribute('tabindex', '0');
+      path.setAttribute('aria-label', a.n);
+      const mid = (a0 + a1) / 2;
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', (cx + rl * Math.cos(mid)).toFixed(1));
+      t.setAttribute('y', (cy + rl * Math.sin(mid)).toFixed(1));
+      t.setAttribute('class', 'arch-lbl');
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('dominant-baseline', 'middle');
+      t.textContent = a.n.toUpperCase();
+      secs.push(path); lbls.push(t);
+      path.addEventListener('mouseenter', () => setActive(i));
+      path.addEventListener('click', () => setActive(i));
+      path.addEventListener('focus', () => setActive(i));
+      svg.appendChild(path);
+      svg.appendChild(t);
+    });
+    host.appendChild(svg);
+    setActive(5);
+  })();
+
   /* ---------- 8. горизонтальные ленты ---------- */
   // боковые кнопки для ленты кейсов
   (() => {

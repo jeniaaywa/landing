@@ -251,6 +251,117 @@ p{margin:0}
 .grow-methods p{margin:0}
 .grow-methods b{color:var(--terra);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-right:8px;font-size:10px}
 
+
+/* ---------- 11 архетипы ---------- */
+.s-arch{
+  background:
+    radial-gradient(85% 70% at 74% 46%,rgba(224,160,60,.11),transparent 62%),
+    radial-gradient(55% 45% at 8% 6%,rgba(212,85,58,.10),transparent 70%),
+    #14140f;
+  color:var(--paper);overflow:hidden;position:relative;
+}
+.s-arch::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+.arch-ghost{
+  position:absolute;left:50%;top:4.2%;transform:translateX(-50%);
+  font-family:var(--display);font-weight:800;font-size:clamp(88px,17vw,250px);
+  letter-spacing:-.045em;line-height:.78;color:transparent;white-space:nowrap;
+  -webkit-text-stroke:1.4px rgba(246,242,233,.13);pointer-events:none;user-select:none;
+}
+.s-arch .wrap{position:relative;z-index:2}
+.arch-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(20px,4vw,48px)}
+.arch-copy p{max-width:54ch;color:rgba(246,242,233,.8);font-size:15px;line-height:1.62}
+.arch-copy .lead{font-size:clamp(16px,1.45vw,20px);line-height:1.52;color:var(--paper);margin-bottom:14px}
+.arch-list{list-style:none;margin:20px 0 16px;padding:0;border-top:1px solid rgba(246,242,233,.14)}
+.arch-list li{padding:11px 0;border-bottom:1px solid rgba(246,242,233,.1);font-size:14px;line-height:1.5;color:rgba(246,242,233,.7)}
+.arch-list b{color:var(--mango);font-weight:600;margin-right:7px}
+.arch-foot{font-size:12px;letter-spacing:.015em;color:rgba(246,242,233,.42);max-width:46ch}
+.arch-stage{position:relative;display:grid;place-items:center}
+.arch-wheel{width:min(100%,560px);aspect-ratio:1}
+.arch-wheel svg{width:100%;height:100%;display:block;overflow:visible}
+.arch-sec{fill:rgba(246,242,233,.022);stroke:rgba(246,242,233,.13);stroke-width:1;cursor:pointer;
+  transition:fill .25s,stroke .25s}
+.arch-sec.on{fill:rgba(224,160,60,.15);stroke:rgba(224,160,60,.8)}
+.arch-sec:focus{outline:none}
+.arch-sec:focus-visible{outline:1px solid rgba(224,160,60,.9);outline-offset:-2px}
+.arch-lbl{font-family:var(--sans);font-size:11px;letter-spacing:.13em;fill:rgba(246,242,233,.6);
+  pointer-events:none;transition:fill .25s;text-transform:uppercase}
+.arch-lbl.on{fill:var(--mango)}
+.arch-ring{fill:none;stroke:rgba(224,160,60,.3);stroke-width:1;stroke-dasharray:2 9;
+  transform-origin:300px 300px;animation:aspin 60s linear infinite}
+.arch-ring2{fill:none;stroke:rgba(246,242,233,.07);stroke-width:1}
+@keyframes aspin{to{transform:rotate(360deg)}}
+.arch-core{position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+  pointer-events:none;padding:0 21%}
+.arch-core-k{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,242,233,.38)}
+.arch-core b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,40px);
+  line-height:1;letter-spacing:-.02em;color:var(--paper);margin:9px 0 11px;transition:opacity .2s}
+.arch-core-d{font-size:12.5px;line-height:1.42;color:var(--mango);display:block}
+.arch-brands{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:clamp(14px,2vw,22px);
+  padding-top:13px;border-top:1px solid rgba(246,242,233,.12);font-size:13px}
+.arch-brands span{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,242,233,.38)}
+.arch-brands b{color:rgba(246,242,233,.86);font-weight:500;letter-spacing:.015em}
+.arch-hint{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,242,233,.28);margin-top:9px}
+@media(max-width:900px){
+  .arch-grid{grid-template-columns:1fr}
+  .arch-stage{order:-1;margin-bottom:8px}
+  .arch-wheel{width:min(100%,440px);margin:0 auto}
+  .arch-core b{font-size:26px}
+  .arch-lbl{font-size:9px;letter-spacing:.08em}
+  .arch-ghost{font-size:clamp(64px,17vw,140px)}
+}
+
+/* ---------- реклама: архетипический разбор ---------- */
+.s-adarch{
+  position:relative;overflow:hidden;background:var(--mango);color:var(--ink);
+  padding:clamp(38px,5.5vw,76px) 0;border-top:1px solid rgba(33,34,30,.22);border-bottom:1px solid rgba(33,34,30,.22);
+}
+.aa-marquee{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;overflow:hidden}
+.aa-track{
+  display:flex;align-items:center;gap:clamp(18px,3vw,48px);white-space:nowrap;
+  font-family:var(--display);font-weight:800;font-size:clamp(70px,13vw,180px);
+  letter-spacing:-.035em;line-height:1;color:transparent;
+  -webkit-text-stroke:1.4px rgba(33,34,30,.15);
+  animation:aamarq 42s linear infinite;will-change:transform;
+}
+@keyframes aamarq{to{transform:translateX(-50%)}}
+.s-adarch .wrap{position:relative;z-index:2}
+.aa-card{
+  position:relative;max-width:760px;margin:0 auto;background:var(--paper);
+  border:1px dashed rgba(33,34,30,.55);padding:clamp(26px,3.6vw,46px);
+  transform:rotate(-1.3deg);
+  box-shadow:12px 14px 0 rgba(33,34,30,.16);
+}
+.aa-tag{
+  position:absolute;top:-13px;left:26px;transform:rotate(-4deg);
+  background:var(--ink);color:var(--mango);font-size:10px;letter-spacing:.32em;
+  text-transform:uppercase;padding:6px 13px;font-weight:600;
+}
+.aa-stamp{
+  position:absolute;top:-38px;right:-30px;width:clamp(88px,9vw,124px);height:auto;
+  animation:aspin 26s linear infinite;
+}
+.aa-stamp-t{font-family:var(--sans);font-size:11.4px;letter-spacing:.22em;fill:rgba(33,34,30,.7);text-transform:uppercase}
+.aa-stamp-c{font-family:var(--display);font-weight:800;font-size:38px;fill:var(--ink)}
+.aa-kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(33,34,30,.55);margin-bottom:12px}
+.aa-card h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.5vw,46px);line-height:1.02;letter-spacing:-.025em}
+.aa-card h3 em{font-family:var(--serif);font-style:italic;color:var(--coral)}
+.aa-sub{max-width:52ch;margin:16px 0 24px;font-size:14.5px;line-height:1.6;color:rgba(33,34,30,.72)}
+.aa-btn{
+  display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);
+  padding:15px 26px;border-radius:999px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .22s,transform .22s,box-shadow .22s;box-shadow:0 10px 24px -14px rgba(33,34,30,.9);
+}
+.aa-btn svg{width:19px;height:19px;display:block;transition:transform .22s}
+.aa-btn:hover{background:var(--coral);transform:translateY(-2px)}
+.aa-btn:hover svg{transform:translateX(4px)}
+@media(max-width:640px){
+  .s-adarch{padding-top:66px}
+  .aa-card{transform:none;box-shadow:7px 8px 0 rgba(33,34,30,.16)}
+  .aa-stamp{top:-30px;right:2px;width:76px}
+  .aa-tag{left:16px}
+}
+
 @media(min-width:1081px){
   .case{min-height:560px}
   .grow-trail{height:clamp(680px,58vw,860px)}
@@ -611,6 +722,23 @@ html.no-fx .ad{height:100vh}
 .tgroup .trow:last-child{padding-bottom:clamp(14px,1.8vw,22px)}
 .trow .area{font-weight:700;letter-spacing:-.01em}
 .trow .note{color:var(--muted);line-height:1.55}
+
+.tech-collapse{position:relative;overflow:hidden;max-height:360px;
+  transition:max-height .55s cubic-bezier(.4,0,.2,1)}
+.tech-collapse.is-open{max-height:5000px}
+.tech-fade{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(246,242,233,0) 0%,rgba(246,242,233,.85) 55%,var(--paper) 100%);
+  opacity:1;transition:opacity .3s}
+.tech-collapse.is-open .tech-fade{opacity:0}
+.tech-toggle{
+  display:flex;align-items:center;gap:10px;margin:22px auto 0;cursor:pointer;
+  background:transparent;border:1px solid rgba(33,34,30,.3);border-radius:999px;
+  padding:13px 24px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);transition:background .2s,color .2s,border-color .2s;
+}
+.tech-toggle svg{width:17px;height:17px;display:block;transition:transform .35s}
+.tech-toggle:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tech-collapse.is-open ~ .tech-toggle svg{transform:rotate(180deg)}
 .tech-foot{margin-top:22px;font-size:12px;line-height:1.7;color:var(--muted);max-width:80ch}
 
 /* 11 finale */
