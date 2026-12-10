@@ -471,6 +471,24 @@ html.no-fx .grow-area{opacity:1}
 .an-item p{font-size:12.5px;line-height:1.65;color:#3b4136}
 .bot-sprig{position:absolute;right:-10px;bottom:2%;width:clamp(90px,10vw,150px);opacity:.8;mix-blend-mode:multiply;transform:rotate(6deg)}
 
+/* 06b analytics traps */
+.traps{margin-top:clamp(40px,5vw,76px)}
+.traps-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-top:1px solid rgba(33,34,30,.3);padding-top:18px}
+.traps-head .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.traps-head h3{font-size:clamp(24px,3.4vw,46px);letter-spacing:-.045em;line-height:1.02}
+.traps-head h3 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.traps-lead{margin:14px 0 0;max-width:64ch;font-size:clamp(13.5px,1.2vw,16px);line-height:1.65;color:#3b4136}
+.trap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px);margin-top:clamp(22px,3vw,36px)}
+.trap{background:rgba(246,242,233,.62);border:1px solid rgba(33,34,30,.2);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column}
+.trap .tn{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:13px;color:var(--coral)}
+.trap h4{font-size:14.5px;margin:8px 0 10px;letter-spacing:-.015em;line-height:1.28;font-weight:800}
+.trap p{font-size:12.5px;line-height:1.65;color:#3b4136;margin:0}
+.trap .fix{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(33,34,30,.3);font-size:12px;line-height:1.55;color:#2c2f27}
+.trap .fix b{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:700}
+.traps-src{margin:18px 0 0;max-width:92ch;font-size:11px;line-height:1.6;color:#3b4136;opacity:.85}
+.fnm{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-size:.5em;font-weight:700;color:var(--coral);vertical-align:super;line-height:0;margin-left:2px}
+.traps-src .fnm{font-size:11px;margin:0 6px 0 0;vertical-align:baseline}
+
 /* 07 product */
 .s-product{background:var(--paper);padding-top:0}
 .band-terra{background:var(--terra);padding:clamp(38px,5vw,74px) 0 clamp(30px,4vw,54px);margin-bottom:clamp(30px,4vw,56px);position:relative;overflow:hidden}
@@ -950,7 +968,7 @@ html.no-fx .scan{display:none}
   .hero-art:after{background:linear-gradient(0deg,var(--paper) 0 30%,rgba(246,242,233,.86) 52%,rgba(246,242,233,.5) 74%,rgba(246,242,233,.25))}
   .sec-head,.profile-grid,.dig-grid,.mgmt-wrap,.fin-grid{grid-template-columns:1fr;gap:22px}
   .dig-art{margin-right:0;min-height:300px;clip-path:polygon(0 2%,100% 0,97% 95%,3% 100%)}
-  .market-grid,.an-grid,.ai-grid,.steps{grid-template-columns:1fr}
+  .market-grid,.an-grid,.ai-grid,.steps,.trap-grid{grid-template-columns:1fr}
   .steps{gap:1px}
   .edge-art{display:none}
   .rail{padding-left:18px;padding-right:18px;margin:0 -18px}
