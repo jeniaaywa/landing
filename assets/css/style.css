@@ -598,6 +598,7 @@ html.no-fx .grow-area{opacity:1}
   font-family:"Playfair Display",Georgia,serif;font-style:italic;
   font-size:1.12em;color:var(--terra);white-space:nowrap;
 }
+.typo-after--block{white-space:normal;display:inline}
 .typo:before{
   content:"";position:absolute;left:0;top:-1px;width:clamp(60px,9vw,150px);height:1px;
   background:rgba(33,34,30,.3);
