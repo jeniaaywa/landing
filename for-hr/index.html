@@ -247,16 +247,32 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 .kpi-note p{font:var(--t-15)/1.68 var(--sans);color:var(--body);max-width:78ch}
 
 /* cta */
-.brief{margin-top:0;background:#fff;border-top:3px solid #c81e1e;border-bottom:1px solid #d3d8de}
-.brief-in{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:26px 0}
-.brief-txt{max-width:74ch}
-.brief-k{display:block;font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c81e1e;margin:0 0 8px}
-.brief-h{margin:0 0 6px;font:800 clamp(16px,1.9vw,21px)/1.25 var(--sans);color:var(--blue-ink)}
-.brief-p{margin:0;font:400 var(--t-13)/1.55 var(--sans);color:var(--body)}
-.brief-btn{flex:none;display:inline-block;padding:13px 20px;background:#c81e1e;color:#fff;text-decoration:none;
-  font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid #c81e1e}
-.brief-btn:hover{background:#fff;color:#c81e1e}
-@media (max-width:760px){.brief-in{flex-direction:column;align-items:flex-start;gap:14px}.brief-btn{width:100%;text-align:center}}
+.brief{position:relative;background:#0b0b0c;color:#fff;overflow:hidden;padding:34px 0 30px;isolation:isolate}
+.brief::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;
+  background:repeating-linear-gradient(135deg,#d8ff00 0 2px,transparent 2px 24px)}
+.brief::after{content:"";position:absolute;z-index:-1;width:60vw;height:60vw;right:-20vw;top:-26vw;border-radius:50%;
+  background:radial-gradient(circle,#ff2f7e 0%,rgba(255,47,126,0) 62%);opacity:.45}
+.brief-strip{position:absolute;top:0;left:0;right:0;background:#d8ff00;color:#0b0b0c;overflow:hidden;
+  transform:rotate(-.9deg) scale(1.04);transform-origin:center}
+.brief-track{display:flex;gap:22px;padding:5px 0;white-space:nowrap;width:max-content;animation:brief-run 24s linear infinite;
+  font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.brief-track span::after{content:"✳";font-size:13px;margin-left:22px}
+@keyframes brief-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.brief-in{display:flex;align-items:center;justify-content:space-between;gap:26px;padding-top:16px}
+.brief-txt{max-width:62ch}
+.brief-k{display:block;font:800 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d8ff00;margin:0 0 9px}
+.brief-h{margin:0 0 8px;font:800 clamp(19px,2.5vw,30px)/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.brief-h em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:#ff2f7e;text-transform:none;letter-spacing:-.01em}
+.brief-p{margin:0;font:400 14px/1.55 var(--sans);color:#e4e4e6}
+.brief-act{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.brief-btn{display:inline-block;padding:15px 24px;background:#d8ff00;color:#0b0b0c;text-decoration:none;
+  font:800 12.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;border:3px solid #d8ff00;box-shadow:6px 6px 0 #ff2f7e;
+  transition:transform .15s ease,box-shadow .15s ease}
+.brief-btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #ff2f7e}
+.brief-sticker{display:inline-block;padding:8px 13px;background:#ff2f7e;color:#0b0b0c;transform:rotate(-3deg);
+  font:800 11px/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase;box-shadow:3px 3px 0 #d8ff00}
+@media (max-width:760px){.brief-in{flex-direction:column;align-items:flex-start;gap:16px}.brief-btn{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.brief-track{animation:none}}
 @media print{.brief{display:none}}
 .cta{margin-top:64px;background:var(--blue-ink);color:#fff}
 .cta-in{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;padding:46px 0}
@@ -1430,7 +1446,7 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
   <div class="wrap cta-in">
     <div>
       <div class="k">Хотите узнать больше?</div>
-      <h2>Личная страница</h2>
+      <h2>Посетите мой широкий профиль</h2>
       <p>Есть способ познакомиться чуть ближе, чем сухое резюме — посетить мою профессиональную страничку.</p>
     </div>
     <a class="btn" href="../index.html">Перейти на личную страницу →</a>
@@ -1439,13 +1455,20 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 
 
 <section class="brief">
+  <div class="brief-strip" aria-hidden="true"><div class="brief-track">
+    <span>ЛЕНДИНГ ПОД КЛЮЧ</span><span>СТРУКТУРА</span><span>ТЕКСТЫ</span><span>ДИЗАЙН</span>
+    <span>ЛЕНДИНГ ПОД КЛЮЧ</span><span>СТРУКТУРА</span><span>ТЕКСТЫ</span><span>ДИЗАЙН</span>
+  </div></div>
   <div class="wrap brief-in">
     <div class="brief-txt">
       <span class="brief-k">Если вы дочитали до конца</span>
-      <p class="brief-h">Вы профессионал, который достоин собственного лендинга.</p>
-      <p class="brief-p">Я тот человек, который углубится в ваш опыт и сделает посадочную страницу про вашу профессиональную деятельность. Партнеры будут в восторге!</p>
+      <p class="brief-h">Вы профессионал, который достоин собственного <em>лендинга!</em></p>
+      <p class="brief-p">Я тот человек, который углубится в ваш опыт и сделает посадочную страницу про вашу профессиональную деятельность.</p>
     </div>
-    <a class="brief-btn" href="https://t.me/jeniajeia?text=%D1%8F%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%20%D1%82%D0%BE%D0%B6%D0%B5%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%21" target="_blank" rel="noopener">Хочу такой лендинг</a>
+    <div class="brief-act">
+      <a class="brief-btn" href="https://t.me/jeniajeia?text=%D1%8F%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%20%D1%82%D0%BE%D0%B6%D0%B5%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%21" target="_blank" rel="noopener">Хочу такой лендинг</a>
+      <span class="brief-sticker">Партнеры будут в восторге!</span>
+    </div>
   </div>
 </section>
 
