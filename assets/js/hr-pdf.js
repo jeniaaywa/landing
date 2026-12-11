@@ -74,7 +74,21 @@
 
     doc.setFontSize(8.5);
     doc.text('Документ сформирован ' + new Date().toLocaleDateString('ru-RU'), M, y);
-    y += 8;
+    y += 6;
+
+    // контакты — берём из шапки страницы, чтобы не расходились с ней
+    var contacts = [];
+    [].forEach.call(document.querySelectorAll('.head-contacts a'), function (a) {
+      var label = a.querySelector('span');
+      contacts.push((label ? label.textContent.trim() + ': ' : '') + a.textContent.replace(label ? label.textContent : '', '').trim());
+    });
+    if (!contacts.length) contacts = ['Телефон: +7 917 512-04-01', 'Telegram: @jeniajeia', 'Почта: akimi@ya.ru'];
+    doc.setFont('Roboto', 'bold');
+    doc.setFontSize(9);
+    var cl = doc.splitTextToSize(contacts.join('   |   '), maxW);
+    doc.text(cl, M, y);
+    y += cl.length * 4.6 + 2;
+    doc.setFont('Roboto', 'normal');
     doc.setDrawColor(200, 30, 30);
     doc.setLineWidth(0.8);
     doc.line(M, y, W - M, y);
