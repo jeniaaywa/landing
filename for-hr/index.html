@@ -357,71 +357,77 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 @media (max-width:1100px){ .jumps{top:auto;bottom:16px;right:12px;transform:none} }
 @media (max-width:760px){ .jump{width:40px;height:40px} .jump svg{width:16px;height:16px} }
 @media print{ .jumps{display:none} }
-/* ── баннер «квиз/опросник» — отдельный светлый стиль ── */
-.qz{position:relative;z-index:4;background:#f2efff;padding:66px 0;overflow:hidden;isolation:isolate}
-.qz::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
-  background-image:radial-gradient(#c9c0f5 1px,transparent 1px);background-size:22px 22px}
-.qz-in{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
-.qz-k{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
-  color:#6b5cff;background:#fff;border-radius:99px;padding:8px 14px;margin:0 0 18px}
-.qz-h{margin:0 0 16px;font:900 clamp(24px,3.2vw,40px)/1.08 var(--sans);letter-spacing:-.03em;color:#161226}
-.qz-h em{font-style:normal;color:#6b5cff}
-.qz-p{margin:0 0 26px;font:400 15.5px/1.68 var(--sans);color:#3d3555;max-width:54ch}
-.qz-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.qz-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;
-  background:#6b5cff;color:#fff;text-decoration:none;font:800 13px/1 var(--sans);letter-spacing:.03em;
-  box-shadow:0 12px 26px rgba(107,92,255,.34);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+/* ── баннер «квиз» — нео-брутализм, жёлтый ── */
+.qz{position:relative;z-index:4;background:#fff8e1;padding:72px 0 80px;overflow:hidden;isolation:isolate;
+  border-top:3px solid #111;border-bottom:3px solid #111}
+.qz::before{content:"";position:absolute;inset:0;z-index:0;
+  background-image:radial-gradient(#111 1.1px,transparent 1.1px);background-size:26px 26px;opacity:.1}
+.qz::after{content:"КВИЗ";position:absolute;right:-26px;bottom:-46px;z-index:0;pointer-events:none;
+  font:900 180px/1 var(--sans);letter-spacing:-.06em;color:rgba(17,17,17,.055)}
+.qz-in{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.qz-k{display:inline-block;margin:0 0 22px;padding:9px 14px;background:#ff5a3c;color:#111;
+  border:2px solid #111;box-shadow:4px 4px 0 #111;transform:rotate(-1.5deg);
+  font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.qz-h{margin:0 0 18px;font:900 clamp(26px,3.4vw,44px)/1.02 var(--sans);letter-spacing:-.035em;color:#111}
+.qz-h em{font-style:normal;background:#ffd23f;box-shadow:inset 0 -.2em 0 #ffd23f,inset 0 -.42em 0 #ffd23f;padding:0 .06em}
+.qz-p{margin:0 0 26px;font:400 16px/1.62 var(--sans);color:#2a2a2a;max-width:52ch}
+.qz-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qz-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;background:#ffd23f;color:#111;
+  border:3px solid #111;text-decoration:none;font:900 13px/1 var(--sans);letter-spacing:.04em;
+  text-transform:uppercase;box-shadow:7px 7px 0 #111;transition:transform .14s ease,box-shadow .14s ease}
+.qz-btn:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 #111}
 .qz-btn svg{width:17px;height:17px;display:block}
-.qz-btn:hover{background:#5a4bf0;transform:translateY(-2px);box-shadow:0 16px 30px rgba(107,92,255,.42)}
-.qz-note{font:400 12.5px/1.45 var(--sans);color:#6f6790}
 
 .qz-visual{position:relative;min-height:470px;display:flex;align-items:center;justify-content:flex-end}
-.qz-stage{position:relative;width:100%;max-width:378px}
-.qz-blob{position:absolute;right:-70px;top:-40px;width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle,#d5cdff 0%,rgba(213,205,255,0) 68%);z-index:0}
-.qz-card{position:relative;z-index:2;width:100%;background:#fff;border-radius:22px;
-  padding:22px 22px 18px;box-shadow:0 26px 60px rgba(28,20,66,.18);transform:rotate(-1.2deg)}
-.qz-top{display:flex;justify-content:space-between;align-items:baseline;
-  font:700 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a83a8}
-.qz-pct{color:#6b5cff}
-.qz-bar{height:6px;border-radius:99px;background:#ece9f8;margin:10px 0 18px}
-.qz-bar i{display:block;height:100%;width:38%;border-radius:99px;background:#6b5cff}
-.qz-q{margin:0 0 14px;font:800 17px/1.35 var(--sans);color:#161226}
-.qz-opt{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1.5px solid #e7e3f5;
-  border-radius:12px;font:400 13.5px/1.35 var(--sans);color:#3d3555;margin-bottom:8px}
-.qz-opt b{width:16px;height:16px;border-radius:50%;border:1.5px solid #cfc8ea;flex:none}
-.qz-opt.on,.qz-opt.sel{border-color:#6b5cff;background:#f4f2ff;font-weight:700;color:#161226}
-.qz-opt.on b,.qz-opt.sel b{background:#6b5cff;border-color:#6b5cff;box-shadow:inset 0 0 0 3px #fff}
-button.qz-opt{width:100%;text-align:left;background:#fff;font:400 13.5px/1.35 var(--sans);cursor:pointer;
-  transition:border-color .14s ease,background .14s ease}
-button.qz-opt:hover{border-color:#b9aeff}
-button.qz-opt:focus-visible{outline:2px solid #6b5cff;outline-offset:2px}
-button.qz-next{border:0;cursor:pointer;font-family:var(--sans);transition:transform .14s ease,background .14s ease,color .14s ease}
-button.qz-next[disabled]{background:#dcd7ef;color:#8a83a8;cursor:default}
-button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
-.qz-done{padding:14px 4px 6px;text-align:center}
-.qz-done b{display:block;font:900 19px/1.25 var(--sans);color:#161226;margin-bottom:8px}
-.qz-done p{margin:0 0 14px;font:400 13.5px/1.55 var(--sans);color:#3d3555}
-.qz-done a{font:700 12.5px/1 var(--sans);color:#6b5cff;text-decoration:none;border-bottom:1px solid currentColor}
-.qz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;
-  border-top:1px solid #efeafb;font:400 11.5px/1 var(--sans);color:#8a83a8}
-.qz-next{background:#161226;color:#fff;border-radius:99px;padding:9px 16px;font:700 12px/1 var(--sans)}
-.qz-chip{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:10px 14px;
-  font:700 12px/1 var(--sans);color:#161226;box-shadow:0 14px 30px rgba(28,20,66,.16)}
-.qz-chip-1{right:0;top:-42px;color:#0f9b6c}
-.qz-chip-1::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#22c58b;margin-right:7px;vertical-align:1px}
-.qz-chip-2{left:0;bottom:-44px;transform:rotate(-2deg);background:#161226;color:#fff}
+.qz-stage{position:relative;width:100%;max-width:392px}
+.qz-blob{display:none}
+.qz-card{position:relative;z-index:2;background:#fff;border:3px solid #111;box-shadow:12px 12px 0 #111;
+  padding:20px 20px 16px;transform:rotate(-1.2deg)}
+.qz-top{display:flex;justify-content:space-between;align-items:center;
+  font:800 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#111}
+.qz-pct{background:#111;color:#ffd23f;padding:5px 8px}
+.qz-bar{height:10px;background:#eee6cc;border:2px solid #111;margin:12px 0 18px}
+.qz-bar i{display:block;height:100%;width:33%;background:#2b59ff;transition:width .25s ease}
+.qz-q{margin:0 0 14px;font:900 18px/1.28 var(--sans);color:#111}
+.qz-opt{display:flex;align-items:center;gap:10px;padding:12px 13px;margin-bottom:9px;
+  border:2px solid #111;background:#fff;color:#111;font:700 13.5px/1.35 var(--sans);
+  box-shadow:3px 3px 0 #e6dcc0;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.qz-opt b{width:18px;height:18px;flex:none;border:2px solid #111;background:#fff}
+button.qz-opt{width:100%;text-align:left;cursor:pointer}
+button.qz-opt:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+button.qz-opt:focus-visible{outline:3px solid #2b59ff;outline-offset:2px}
+.qz-opt.on,.qz-opt.sel{background:#ffd23f;box-shadow:4px 4px 0 #111;transform:translate(-1px,-1px)}
+.qz-opt.on b,.qz-opt.sel b{background:#111;box-shadow:inset 0 0 0 3px #ffd23f}
+.qz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;
+  padding-top:14px;border-top:2px dashed #111}
+.qz-next{border:3px solid #111;background:#111;color:#fff;padding:10px 18px;cursor:pointer;
+  font:900 12px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;
+  box-shadow:4px 4px 0 #ff5a3c;transition:transform .14s ease,box-shadow .14s ease}
+button.qz-next[disabled]{background:#e8e2cf;color:#8a8371;border-color:#8a8371;box-shadow:none;cursor:default}
+button.qz-next:not([disabled]):hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff5a3c}
+.qz-foot>span{font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6b6555}
+
+.qz-chip{position:absolute;z-index:3;padding:9px 13px;background:#fff;border:2px solid #111;
+  font:800 11.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#111;
+  box-shadow:4px 4px 0 #111}
+.qz-chip-1{right:-8px;top:-46px;transform:rotate(2deg);background:#2b59ff;color:#fff}
+.qz-chip-2{left:-8px;bottom:-46px;transform:rotate(-3deg);background:#ff5a3c}
+
+.qz-done{padding:16px 4px 8px;text-align:center}
+.qz-done b{display:block;margin:0 0 8px;font:900 20px/1.2 var(--sans);text-transform:uppercase;color:#111}
+.qz-done p{margin:0 0 14px;font:400 13.5px/1.55 var(--sans);color:#2a2a2a}
+.qz-done a{font:800 12px/1 var(--sans);text-transform:uppercase;color:#111;text-decoration:none;
+  border-bottom:2px solid #ff5a3c;padding-bottom:2px}
 
 @media (max-width:900px){
-  .qz{padding:46px 0}
-  .qz-in{grid-template-columns:1fr;gap:30px}
+  .qz{padding:48px 0 54px}
+  .qz::after{font-size:110px;right:-14px;bottom:-24px}
+  .qz-in{grid-template-columns:1fr;gap:34px}
   .qz-visual{min-height:0;justify-content:flex-start}
-  .qz-card{transform:none}
   .qz-stage{max-width:100%}
-  .qz-chip-1{top:-32px;right:0}
-  .qz-chip-2{bottom:-34px;left:0}
-  .qz-blob{right:-90px;top:-60px}
+  .qz-card{transform:none;box-shadow:8px 8px 0 #111}
+  .qz-chip-1{top:-30px;right:0}
+  .qz-chip-2{bottom:-30px;left:0}
 }
 @media print{ .qz{display:none} }
 </style>
@@ -1522,7 +1528,7 @@ button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
   </div>
 </section>
 
-<section class="cta">
+<section class="cta" id="more">
   <div class="wrap cta-in">
     <div>
       <div class="k">Хотите узнать больше?</div>
@@ -1555,7 +1561,7 @@ button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
 <section class="qz" id="quiz">
   <div class="wrap qz-in">
     <div class="qz-txt">
-      <span class="qz-k">Ещё одна услуга</span>
+      <span class="qz-k">Попробуйте прямо здесь</span>
       <h2 class="qz-h">Тест, квиз или опросник,<br>который хочется <em>заполнить</em></h2>
       <p class="qz-p">Если вам нужен тест, квиз или опросник, который будет интересно заполнять потенциальному исполнителю или работодателю — обратитесь ко мне: обсудим задачу и быстро получим нужный результат.</p>
       <div class="qz-act">
@@ -1563,7 +1569,6 @@ button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 13.3 3 11.9c-1-.3-1-1 .2-1.4L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>
           Написать в Telegram
         </a>
-        <span class="qz-note">@jeniajeia · отвечаю в тот же день</span>
       </div>
     </div>
 
@@ -1742,7 +1747,7 @@ button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
   <button class="jump" id="jumpUp" type="button" aria-label="В начало страницы" title="В начало страницы">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
-  <button class="jump" id="jumpDown" type="button" aria-label="В конец страницы" title="В конец страницы">
+  <button class="jump" id="jumpDown" type="button" aria-label="К предложению о личной странице" title="К предложению о личной странице">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg>
   </button>
 </div>
@@ -1756,7 +1761,9 @@ button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
     document.documentElement.scrollTop = 0;
   });
   if (dn) dn.addEventListener('click', function(){
-    var y = document.documentElement.scrollHeight;
+    var t = document.getElementById('more');
+    var y = t ? (t.getBoundingClientRect().top + window.pageYOffset - 56)
+              : document.documentElement.scrollHeight;
     window.scrollTo(0, y);
     document.documentElement.scrollTop = y;
   });
