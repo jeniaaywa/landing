@@ -773,7 +773,7 @@ html.no-fx .ad{height:100vh}
 .s-final .fin-art{position:absolute;inset:0;z-index:0}
 .s-final .fin-art img{width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.85) contrast(1.05)}
 .s-final .fin-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(38,39,31,.96) 6%,rgba(38,39,31,.72) 46%,rgba(38,39,31,.9))}
-.fin-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:6%;align-items:end}
+.fin-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:6%;align-items:start}
 .fin-grid h2{font-size:clamp(40px,7.4vw,118px)}
 .fin-grid h2 em{color:var(--mango)}
 .fin-contacts{margin-top:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:2px;max-width:660px}
@@ -794,8 +794,7 @@ html.no-fx .ad{height:100vh}
 .footer a{border-bottom:1px solid rgba(246,242,233,.3)}
 
 /* ---------- 14 contacts: форма + фото ---------- */
-.fin-form{margin-top:clamp(26px,3vw,42px);max-width:680px;display:grid;gap:12px}
-.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fin-form{margin-top:26px;display:grid;gap:12px}
 .ff{display:block}
 .ff span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,233,.55);margin-bottom:7px}
 .ff input,.ff textarea{
@@ -815,9 +814,9 @@ html.no-fx .ad{height:100vh}
 .ff-note{font-size:10.5px;line-height:1.55;color:rgba(246,242,233,.42);margin:2px 0 0;max-width:52ch}
 .ff-note.ok{color:var(--mango);opacity:1}
 
-.fin-photo-col{position:relative;display:flex;justify-content:flex-end;align-items:flex-end}
-.fin-photo{position:relative;width:min(100%,430px);transform:rotate(-1.4deg);isolation:isolate}
-.fin-photo img{width:100%;display:block;filter:contrast(1.05) saturate(.92);box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.fin-ask{position:relative;display:flex;flex-direction:column}
+.fin-photo{position:relative;width:clamp(112px,10vw,148px);margin:0 6px 16px auto;transform:rotate(-4deg);isolation:isolate;z-index:3}
+.fin-photo img{width:100%;display:block;filter:contrast(1.05) saturate(.92);box-shadow:0 16px 38px rgba(0,0,0,.55);border:1px solid rgba(246,242,233,.22)}
 .fin-photo:before,.fin-photo:after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:url(../img/evgenia-portrait.jpg) center/cover no-repeat;
@@ -834,14 +833,7 @@ html.no-fx .ad{height:100vh}
   82%{opacity:.4;clip-path:inset(24% 0 58% 0);transform:translate(6px,0)}
   84%,100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(0,0)}
 }
-.stk{
-  position:absolute;z-index:3;white-space:nowrap;
-  font:800 9.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;
-  padding:9px 12px;background:var(--mango);color:#26271f;box-shadow:3px 3px 0 rgba(0,0,0,.45)
-}
-.stk1{top:-13px;left:-16px;transform:rotate(-7deg)}
-.stk2{top:32%;right:-22px;transform:rotate(6deg);background:var(--coral);color:#fff}
-.stk3{bottom:26px;left:-20px;transform:rotate(-4deg);background:var(--paper)}
+.stk{display:none}
 
 /* ---------- sticker «under construction» ---------- */
 .uc-wrap{position:relative}
@@ -1040,10 +1032,8 @@ html.no-fx .scan{display:none}
   .case{flex-basis:min(84vw,420px)}
   .trow{grid-template-columns:1fr;gap:4px;padding:14px 0}
   .ff-row{grid-template-columns:1fr}
-  .fin-photo-col{justify-content:flex-start;margin-top:26px}
-  .fin-photo{width:min(100%,380px);transform:rotate(-1deg)}
-  .stk2{right:-12px}
-  .stk1,.stk3{left:6px}
+  .fin-ask{margin-top:34px}
+  .fin-photo{width:104px;margin:0 0 -12px auto}
   .uc-sticker{position:static;display:inline-block;transform:rotate(-3deg);margin-bottom:16px}
   .uc-sticker:after{inset:-5px}
 }
