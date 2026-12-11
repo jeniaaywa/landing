@@ -247,6 +247,17 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 .kpi-note p{font:var(--t-15)/1.68 var(--sans);color:var(--body);max-width:78ch}
 
 /* cta */
+.brief{margin-top:0;background:#fff;border-top:3px solid #c81e1e;border-bottom:1px solid #d3d8de}
+.brief-in{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:26px 0}
+.brief-txt{max-width:74ch}
+.brief-k{display:block;font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c81e1e;margin:0 0 8px}
+.brief-h{margin:0 0 6px;font:800 clamp(16px,1.9vw,21px)/1.25 var(--sans);color:var(--blue-ink)}
+.brief-p{margin:0;font:400 var(--t-13)/1.55 var(--sans);color:var(--body)}
+.brief-btn{flex:none;display:inline-block;padding:13px 20px;background:#c81e1e;color:#fff;text-decoration:none;
+  font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid #c81e1e}
+.brief-btn:hover{background:#fff;color:#c81e1e}
+@media (max-width:760px){.brief-in{flex-direction:column;align-items:flex-start;gap:14px}.brief-btn{width:100%;text-align:center}}
+@media print{.brief{display:none}}
 .cta{margin-top:64px;background:var(--blue-ink);color:#fff}
 .cta-in{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;padding:46px 0}
 .cta .k{color:#8fb4ea;margin-bottom:12px}
@@ -1423,6 +1434,18 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
       <p>Есть способ познакомиться чуть ближе, чем сухое резюме — посетить мою профессиональную страничку.</p>
     </div>
     <a class="btn" href="../index.html">Перейти на личную страницу →</a>
+  </div>
+</section>
+
+
+<section class="brief">
+  <div class="wrap brief-in">
+    <div class="brief-txt">
+      <span class="brief-k">Если вы дочитали до конца</span>
+      <p class="brief-h">Вы профессионал, который достоин собственного лендинга.</p>
+      <p class="brief-p">Я тот человек, который углубится в ваш опыт и сделает посадочную страницу про вашу профессиональную деятельность. Партнеры будут в восторге!</p>
+    </div>
+    <a class="brief-btn" href="https://t.me/jeniajeia?text=%D1%8F%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%20%D1%82%D0%BE%D0%B6%D0%B5%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%21" target="_blank" rel="noopener">Хочу такой лендинг</a>
   </div>
 </section>
 
