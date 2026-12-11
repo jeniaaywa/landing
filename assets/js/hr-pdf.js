@@ -24,8 +24,13 @@
       [].forEach.call(sec.querySelectorAll('.q'), function (a) {
         out.push({ t: 'q', text: a.querySelector('.qn').textContent.trim() + '  ' + a.querySelector('.qt').textContent.trim() });
         var body = a.querySelector('.qa-body');
-        [].forEach.call(body.querySelectorAll('p'), function (p) { out.push({ t: 'p', text: p.textContent.trim() }); });
-        [].forEach.call(body.querySelectorAll('li'), function (li) { out.push({ t: 'li', text: '— ' + li.textContent.trim() }); });
+        [].forEach.call(body.children, function (el) {
+          if (el.tagName === 'UL' || el.tagName === 'OL') {
+            [].forEach.call(el.children, function (li) { out.push({ t: 'li', text: '— ' + li.textContent.trim() }); });
+          } else {
+            out.push({ t: 'p', text: el.textContent.trim() });
+          }
+        });
       });
     });
     return out;
