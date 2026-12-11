@@ -433,7 +433,7 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
           </div>
           <div class="list-actions">
             <button class="tbtn" type="button" id="btnPrint" title="Печать страницы">Печать</button>
-            <button class="tbtn" type="button" id="btnPdf" title="Сохранить как PDF через диалог печати">PDF</button>
+            <button class="tbtn" type="button" id="btnPdf" title="Скачать вопросы и ответы текстовым файлом">Скачать текст</button>
             <button class="tbtn" type="button" id="btnMail" title="Отправить ссылку на страницу письмом">На почту</button>
           </div>
         </div>
@@ -1540,10 +1540,45 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
   var bp = document.getElementById('btnPrint');
   if (bp) bp.addEventListener('click', function(){ window.print(); });
 
+  // текстовая версия документа: все разделы, вопросы и ответы
+  function buildText(){
+    var out = [];
+    out.push('ХОДУНОВА ЕВГЕНИЯ');
+    out.push('Вопрос — ответ: ведущий менеджер Wildberries / РОП маркетплейсы');
+    out.push('Документ сформирован ' + new Date().toLocaleDateString('ru-RU'));
+    out.push('');
+    [].forEach.call(document.querySelectorAll('section.sect'), function(sec){
+      var bar = sec.querySelector('.sect-bar');
+      if (bar) {
+        out.push('');
+        out.push(bar.querySelector('.sect-n').textContent.trim().toUpperCase() + '. ' + bar.querySelector('h3').textContent.trim().toUpperCase());
+        out.push('');
+      }
+      [].forEach.call(sec.querySelectorAll('.q'), function(a){
+        var qn = a.querySelector('.qn');
+        out.push((qn ? qn.textContent.trim() + ' ' : '') + a.querySelector('.qt').textContent.trim());
+        var body = a.querySelector('.qa-body');
+        [].forEach.call(body.querySelectorAll('p'), function(p){ out.push(p.textContent.trim()); });
+        [].forEach.call(body.querySelectorAll('li'), function(li){ out.push('— ' + li.textContent.trim()); });
+        out.push('');
+      });
+    });
+    return out.join('\r\n');
+  }
+
   var bd = document.getElementById('btnPdf');
   if (bd) bd.addEventListener('click', function(){
-    flash('Открывается печать: в списке принтеров выберите «Сохранить как PDF» — файл ляжет на компьютер.');
-    setTimeout(function(){ window.print(); }, 500);
+    var txt = buildText();
+    var blob = new Blob(['\ufeff' + txt], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Ходунова — вопросы и ответы.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    flash('Скачивается текстовый файл со всеми разделами, вопросами и ответами (' + Math.round(txt.length/1024) + ' КБ).');
   });
 
   var bm = document.getElementById('btnMail');
