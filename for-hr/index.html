@@ -357,6 +357,62 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 @media (max-width:1100px){ .jumps{top:auto;bottom:16px;right:12px;transform:none} }
 @media (max-width:760px){ .jump{width:40px;height:40px} .jump svg{width:16px;height:16px} }
 @media print{ .jumps{display:none} }
+/* ── баннер «квиз/опросник» — отдельный светлый стиль ── */
+.qz{position:relative;z-index:4;background:#f2efff;padding:66px 0;overflow:hidden;isolation:isolate}
+.qz::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(#c9c0f5 1px,transparent 1px);background-size:22px 22px}
+.qz-in{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.qz-k{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:#6b5cff;background:#fff;border-radius:99px;padding:8px 14px;margin:0 0 18px}
+.qz-h{margin:0 0 16px;font:900 clamp(24px,3.2vw,40px)/1.08 var(--sans);letter-spacing:-.03em;color:#161226}
+.qz-h em{font-style:normal;color:#6b5cff}
+.qz-p{margin:0 0 26px;font:400 15.5px/1.68 var(--sans);color:#3d3555;max-width:54ch}
+.qz-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qz-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;
+  background:#6b5cff;color:#fff;text-decoration:none;font:800 13px/1 var(--sans);letter-spacing:.03em;
+  box-shadow:0 12px 26px rgba(107,92,255,.34);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.qz-btn svg{width:17px;height:17px;display:block}
+.qz-btn:hover{background:#5a4bf0;transform:translateY(-2px);box-shadow:0 16px 30px rgba(107,92,255,.42)}
+.qz-note{font:400 12.5px/1.45 var(--sans);color:#6f6790}
+
+.qz-visual{position:relative;min-height:470px;display:flex;align-items:center;justify-content:flex-end}
+.qz-stage{position:relative;width:100%;max-width:378px}
+.qz-blob{position:absolute;right:-70px;top:-40px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,#d5cdff 0%,rgba(213,205,255,0) 68%);z-index:0}
+.qz-card{position:relative;z-index:2;width:100%;background:#fff;border-radius:22px;
+  padding:22px 22px 18px;box-shadow:0 26px 60px rgba(28,20,66,.18);transform:rotate(-1.2deg)}
+.qz-top{display:flex;justify-content:space-between;align-items:baseline;
+  font:700 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a83a8}
+.qz-pct{color:#6b5cff}
+.qz-bar{height:6px;border-radius:99px;background:#ece9f8;margin:10px 0 18px}
+.qz-bar i{display:block;height:100%;width:38%;border-radius:99px;background:#6b5cff}
+.qz-q{margin:0 0 14px;font:800 17px/1.35 var(--sans);color:#161226}
+.qz-opt{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1.5px solid #e7e3f5;
+  border-radius:12px;font:400 13.5px/1.35 var(--sans);color:#3d3555;margin-bottom:8px}
+.qz-opt b{width:16px;height:16px;border-radius:50%;border:1.5px solid #cfc8ea;flex:none}
+.qz-opt.on{border-color:#6b5cff;background:#f4f2ff;font-weight:700;color:#161226}
+.qz-opt.on b{background:#6b5cff;border-color:#6b5cff;box-shadow:inset 0 0 0 3px #fff}
+.qz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;
+  border-top:1px solid #efeafb;font:400 11.5px/1 var(--sans);color:#8a83a8}
+.qz-next{background:#161226;color:#fff;border-radius:99px;padding:9px 16px;font:700 12px/1 var(--sans)}
+.qz-chip{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:10px 14px;
+  font:700 12px/1 var(--sans);color:#161226;box-shadow:0 14px 30px rgba(28,20,66,.16)}
+.qz-chip-1{right:0;top:-42px;color:#0f9b6c}
+.qz-chip-1::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#22c58b;margin-right:7px;vertical-align:1px}
+.qz-chip-2{left:0;bottom:-44px;transform:rotate(-2deg);background:#161226;color:#fff}
+
+@media (max-width:900px){
+  .qz{padding:46px 0}
+  .qz-in{grid-template-columns:1fr;gap:30px}
+  .qz-visual{min-height:0;justify-content:flex-start}
+  .qz-card{transform:none}
+  .qz-stage{max-width:100%}
+  .qz-chip-1{top:-32px;right:0}
+  .qz-chip-2{bottom:-34px;left:0}
+  .qz-blob{right:-90px;top:-60px}
+}
+@media print{ .qz{display:none} }
 </style>
 </head>
 <body>
@@ -1481,6 +1537,40 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
     <div class="brief-act">
       <a class="brief-btn" href="https://t.me/jeniajeia?text=%D1%8F%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%20%D1%82%D0%BE%D0%B6%D0%B5%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%21" target="_blank" rel="noopener">Хочу такой лендинг</a>
       <span class="brief-sticker">Партнеры будут в восторге!</span>
+    </div>
+  </div>
+</section>
+
+<section class="qz" id="quiz">
+  <div class="wrap qz-in">
+    <div class="qz-txt">
+      <span class="qz-k">Ещё одна услуга</span>
+      <h2 class="qz-h">Тест, квиз или опросник,<br>который хочется <em>заполнить</em></h2>
+      <p class="qz-p">Если вам нужен тест, квиз или опросник, который будет интересно заполнять потенциальному исполнителю или работодателю — обратитесь ко мне: обсудим задачу и быстро получим нужный результат.</p>
+      <div class="qz-act">
+        <a class="qz-btn" href="https://t.me/jeniajeia?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%82%D0%B5%D1%81%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D0%B2%D0%B8%D0%B7%20%E2%80%94%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 13.3 3 11.9c-1-.3-1-1 .2-1.4L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>
+          Написать в Telegram
+        </a>
+        <span class="qz-note">@jeniajeia · отвечаю в тот же день</span>
+      </div>
+    </div>
+
+    <div class="qz-visual" aria-hidden="true">
+      <div class="qz-stage">
+      <div class="qz-blob"></div>
+      <span class="qz-chip qz-chip-1">Результат: 84%</span>
+      <div class="qz-card">
+        <div class="qz-top"><span>Вопрос 3 из 8</span><span class="qz-pct">38%</span></div>
+        <div class="qz-bar"><i></i></div>
+        <p class="qz-q">Насколько важен срок запуска?</p>
+        <div class="qz-opt on"><b></b>Критично — нужен вчера</div>
+        <div class="qz-opt"><b></b>Важно, но есть неделя</div>
+        <div class="qz-opt"><b></b>Можно планировать</div>
+        <div class="qz-foot"><span class="qz-next">Далее →</span><span>8 вопросов · 2 минуты</span></div>
+      </div>
+      <span class="qz-chip qz-chip-2">Готово за 2 минуты</span>
+      </div>
     </div>
   </div>
 </section>
