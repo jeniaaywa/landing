@@ -344,6 +344,19 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
   body{font-size:11pt}
   a{color:#000;text-decoration:none}
 }
+/* кнопки прокрутки — справа по центру, парой */
+.jumps{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:45;display:flex;gap:8px}
+.jump{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--blue-ink);
+  box-shadow:0 2px 0 #e3e9f1,0 6px 16px rgba(7,49,106,.16);
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.jump svg{width:18px;height:18px;display:block}
+.jump:hover{background:#c81e1e;border-color:#c81e1e;color:#fff;transform:translateY(-1px)}
+.jump:active{transform:none}
+.jump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:1200px){ .jumps{flex-direction:column;right:12px} }
+@media (max-width:760px){ .jump{width:40px;height:40px} .jump svg{width:16px;height:16px} }
+@media print{ .jumps{display:none} }
 </style>
 </head>
 <body>
@@ -1620,6 +1633,30 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
   });
 
   paint();
+})();
+</script>
+<div class="jumps" role="group" aria-label="Навигация по странице">
+  <button class="jump" id="jumpUp" type="button" aria-label="В начало страницы" title="В начало страницы">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <button class="jump" id="jumpDown" type="button" aria-label="В конец страницы" title="В конец страницы">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var up = document.getElementById('jumpUp');
+  var dn = document.getElementById('jumpDown');
+  if (up) up.addEventListener('click', function(){
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+  });
+  if (dn) dn.addEventListener('click', function(){
+    var y = document.documentElement.scrollHeight;
+    window.scrollTo(0, y);
+    document.documentElement.scrollTop = y;
+  });
 })();
 </script>
 </body>
