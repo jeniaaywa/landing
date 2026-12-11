@@ -118,6 +118,7 @@ h1{margin:22px 0 0;font:800 clamp(28px,4.6vw,52px)/1.03 var(--sans);text-transfo
 .k{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
 .pre .k{margin-bottom:16px}
 .pre p{margin:0 0 14px;font:400 var(--t-15)/1.68 var(--sans);letter-spacing:0;max-width:none;color:#1b2430}
+.pre p.pre-note{margin:18px 0 0;padding:11px 0 11px 14px;border-left:4px solid #c81e1e;font:700 15px/1.55 var(--sans);color:#131a24;max-width:none}
 .pre p:last-child{font:400 var(--t-15)/1.68 var(--sans);font-style:normal;color:var(--blue-ink);margin-bottom:0}
 
 /* kpi */
@@ -362,6 +363,7 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
     <p>Эта страница дополняет моё резюме и позволяет подробнее раскрыть мой профессиональный опыт, подход к работе и круг задач, с которыми я работаю.</p>
     <p>Здесь я собрала информацию о своей экспертизе, практических кейсах, инструментах и принципах взаимодействия. Это возможность оценить не только мой опыт, но и то, как я анализирую задачи, нахожу точки роста и перевожу идеи в конкретные решения.</p>
     <p>Отдельно обозначены формат сотрудничества и финансовые условия, чтобы с самого начала было понятно, насколько наши ожидания совпадают.</p>
+    <p class="pre-note">Важно! Все ответы в этом документе были проверены лично мной и соответствуют моему реальному опыту!</p>
 
     <div class="kpis">
       <div class="kpi"><b>15+</b><span>лет в e-commerce</span></div>
@@ -433,7 +435,7 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
           </div>
           <div class="list-actions">
             <button class="tbtn" type="button" id="btnPrint" title="Печать страницы">Печать</button>
-            <button class="tbtn" type="button" id="btnPdf" title="Скачать вопросы и ответы текстовым файлом">Скачать текст</button>
+            <button class="tbtn" type="button" id="btnPdf" title="Скачать документ в PDF">PDF</button>
             <button class="tbtn" type="button" id="btnMail" title="Отправить ссылку на страницу письмом">На почту</button>
           </div>
         </div>
@@ -1426,6 +1428,7 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 
 <div class="corner">стр. 1 / 1</div>
 
+<script src="../assets/js/hr-pdf.js" defer></script>
 <script>
 (function(){
   var rows = [].slice.call(document.querySelectorAll('.q'));
@@ -1540,45 +1543,13 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
   var bp = document.getElementById('btnPrint');
   if (bp) bp.addEventListener('click', function(){ window.print(); });
 
-  // текстовая версия документа: все разделы, вопросы и ответы
-  function buildText(){
-    var out = [];
-    out.push('ХОДУНОВА ЕВГЕНИЯ');
-    out.push('Вопрос — ответ: ведущий менеджер Wildberries / РОП маркетплейсы');
-    out.push('Документ сформирован ' + new Date().toLocaleDateString('ru-RU'));
-    out.push('');
-    [].forEach.call(document.querySelectorAll('section.sect'), function(sec){
-      var bar = sec.querySelector('.sect-bar');
-      if (bar) {
-        out.push('');
-        out.push(bar.querySelector('.sect-n').textContent.trim().toUpperCase() + '. ' + bar.querySelector('h3').textContent.trim().toUpperCase());
-        out.push('');
-      }
-      [].forEach.call(sec.querySelectorAll('.q'), function(a){
-        var qn = a.querySelector('.qn');
-        out.push((qn ? qn.textContent.trim() + ' ' : '') + a.querySelector('.qt').textContent.trim());
-        var body = a.querySelector('.qa-body');
-        [].forEach.call(body.querySelectorAll('p'), function(p){ out.push(p.textContent.trim()); });
-        [].forEach.call(body.querySelectorAll('li'), function(li){ out.push('— ' + li.textContent.trim()); });
-        out.push('');
-      });
-    });
-    return out.join('\r\n');
-  }
-
   var bd = document.getElementById('btnPdf');
   if (bd) bd.addEventListener('click', function(){
-    var txt = buildText();
-    var blob = new Blob(['\ufeff' + txt], {type:'text/plain;charset=utf-8'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'Ходунова — вопросы и ответы.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    flash('Скачивается текстовый файл со всеми разделами, вопросами и ответами (' + Math.round(txt.length/1024) + ' КБ).');
+    if (!window.hrMakePdf) { flash('Модуль PDF не загрузился — обновите страницу.'); return; }
+    flash('Формирую PDF…');
+    window.hrMakePdf()
+      .then(function(){ if (note) note.hidden = true; })
+      .catch(function(e){ flash('Не удалось собрать PDF: ' + (e && e.message ? e.message : e)); });
   });
 
   var bm = document.getElementById('btnMail');
