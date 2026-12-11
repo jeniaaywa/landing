@@ -515,3 +515,25 @@
     parallax();
   }
 })();
+
+/* ---------- 15. форма обратной связи (демо, без отправки) ---------- */
+(function () {
+  const form = document.getElementById('finForm');
+  if (!form) return;
+  const note = document.getElementById('ffNote');
+  const baseNote = note ? note.textContent : '';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.elements['name'].value.trim();
+    const contact = form.elements['contact'].value.trim();
+    if (!name || !contact) {
+      note.textContent = 'Заполните имя и контакт — иначе не смогу ответить.';
+      note.classList.add('ok');
+      return;
+    }
+    note.textContent = 'Форма пока в демо-режиме: сообщение не отправлено. Напишите в Telegram @jeniajeia или на akimi@ya.ru.';
+    note.classList.add('ok');
+    form.reset();
+    setTimeout(() => { note.textContent = baseNote; note.classList.remove('ok'); }, 9000);
+  });
+})();
