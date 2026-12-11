@@ -1065,3 +1065,47 @@ html.no-fx .scan{display:none}
   .fin-contacts a{font-size:15px}
   .footer{font-size:9.5px}
 }
+
+/* ══ Рекламный блок «вырви глаз» ══════════════════════════════════ */
+.scream{position:relative;background:#0b0b0c;color:#fff;overflow:hidden;
+  padding:clamp(58px,7vw,96px) 0 clamp(34px,4vw,52px);isolation:isolate}
+.scream::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;
+  background:repeating-linear-gradient(135deg,#d8ff00 0 2px,transparent 2px 26px)}
+.scream::after{content:"";position:absolute;z-index:-1;width:70vw;height:70vw;right:-18vw;top:-22vw;border-radius:50%;
+  background:radial-gradient(circle,#ff2f7e 0%,rgba(255,47,126,0) 62%);opacity:.5}
+.scream-strip{position:absolute;top:10px;left:0;right:0;background:#d8ff00;color:#0b0b0c;overflow:hidden;
+  transform:rotate(-1.2deg) scale(1.04);transform-origin:center}
+.scream-track{display:flex;gap:26px;padding:7px 0;white-space:nowrap;width:max-content;
+  animation:scream-run 26s linear infinite;
+  font:800 13px/1 Manrope,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.scream-track span{display:inline-flex;align-items:center;gap:26px}
+.scream-track span::after{content:"✳";font-size:15px}
+@keyframes scream-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.scream-in{position:relative;padding-top:clamp(26px,3vw,44px)}
+.scream-k{margin:0 0 14px;font:800 12px/1 Manrope,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d8ff00}
+.scream-h{margin:0 0 22px;font:800 clamp(30px,5.4vw,74px)/.98 Manrope,Arial,sans-serif;letter-spacing:-.03em;
+  text-transform:uppercase;color:#fff;max-width:19ch}
+.scream-h .lime{color:#d8ff00}
+.scream-h .pink{color:#ff2f7e;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;
+  text-transform:none;letter-spacing:-.02em}
+.scream-p{margin:0 0 30px;max-width:62ch;font:500 clamp(15px,1.5vw,19px)/1.55 Manrope,Arial,sans-serif;color:#e9e9ea}
+.scream-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.scream-btn{display:inline-block;padding:20px 34px;background:#d8ff00;color:#0b0b0c;text-decoration:none;
+  font:800 15px/1 Manrope,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  border:3px solid #d8ff00;box-shadow:8px 8px 0 #ff2f7e;transition:transform .15s ease,box-shadow .15s ease}
+.scream-btn:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 #ff2f7e}
+.scream-btn:active{transform:translate(2px,2px);box-shadow:4px 4px 0 #ff2f7e}
+.scream-sticker{display:inline-block;padding:10px 16px;background:#ff2f7e;color:#0b0b0c;transform:rotate(-3deg);
+  font:800 12.5px/1.25 Manrope,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:4px 4px 0 #d8ff00}
+@media (max-width:760px){
+  .scream-h{max-width:none}
+  .scream-btn{width:100%;text-align:center;padding:18px 20px}
+  .scream-sticker{transform:rotate(-2deg)}
+}
+.scream .footer{margin-top:clamp(34px,4vw,54px);padding-top:18px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+  font:500 12px/1.4 Manrope,Arial,sans-serif;color:#9b9b9e}
+.scream .footer a{color:#d8ff00;text-decoration:none}
+.scream .footer a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.scream-track{animation:none}}
