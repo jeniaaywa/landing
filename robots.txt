@@ -1,0 +1,39 @@
+User-agent: *
+Allow: /
+
+# Поисковые роботы
+User-agent: Yandex
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Нейросетевые и ИИ-агенты — чтение разрешено
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: YandexAdditional
+Allow: /
+
+Sitemap: https://jeniaaywa.github.io/landing/sitemap.xml
