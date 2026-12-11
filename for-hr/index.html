@@ -390,8 +390,19 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
 .qz-opt{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1.5px solid #e7e3f5;
   border-radius:12px;font:400 13.5px/1.35 var(--sans);color:#3d3555;margin-bottom:8px}
 .qz-opt b{width:16px;height:16px;border-radius:50%;border:1.5px solid #cfc8ea;flex:none}
-.qz-opt.on{border-color:#6b5cff;background:#f4f2ff;font-weight:700;color:#161226}
-.qz-opt.on b{background:#6b5cff;border-color:#6b5cff;box-shadow:inset 0 0 0 3px #fff}
+.qz-opt.on,.qz-opt.sel{border-color:#6b5cff;background:#f4f2ff;font-weight:700;color:#161226}
+.qz-opt.on b,.qz-opt.sel b{background:#6b5cff;border-color:#6b5cff;box-shadow:inset 0 0 0 3px #fff}
+button.qz-opt{width:100%;text-align:left;background:#fff;font:400 13.5px/1.35 var(--sans);cursor:pointer;
+  transition:border-color .14s ease,background .14s ease}
+button.qz-opt:hover{border-color:#b9aeff}
+button.qz-opt:focus-visible{outline:2px solid #6b5cff;outline-offset:2px}
+button.qz-next{border:0;cursor:pointer;font-family:var(--sans);transition:transform .14s ease,background .14s ease,color .14s ease}
+button.qz-next[disabled]{background:#dcd7ef;color:#8a83a8;cursor:default}
+button.qz-next:not([disabled]):hover{transform:translateY(-1px)}
+.qz-done{padding:14px 4px 6px;text-align:center}
+.qz-done b{display:block;font:900 19px/1.25 var(--sans);color:#161226;margin-bottom:8px}
+.qz-done p{margin:0 0 14px;font:400 13.5px/1.55 var(--sans);color:#3d3555}
+.qz-done a{font:700 12.5px/1 var(--sans);color:#6b5cff;text-decoration:none;border-bottom:1px solid currentColor}
 .qz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;
   border-top:1px solid #efeafb;font:400 11.5px/1 var(--sans);color:#8a83a8}
 .qz-next{background:#161226;color:#fff;border-radius:99px;padding:9px 16px;font:700 12px/1 var(--sans)}
@@ -1559,17 +1570,19 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
     <div class="qz-visual" aria-hidden="true">
       <div class="qz-stage">
       <div class="qz-blob"></div>
-      <span class="qz-chip qz-chip-1">Результат: 84%</span>
-      <div class="qz-card">
-        <div class="qz-top"><span>Вопрос 3 из 8</span><span class="qz-pct">38%</span></div>
-        <div class="qz-bar"><i></i></div>
-        <p class="qz-q">Насколько важен срок запуска?</p>
-        <div class="qz-opt on"><b></b>Критично — нужен вчера</div>
-        <div class="qz-opt"><b></b>Важно, но есть неделя</div>
-        <div class="qz-opt"><b></b>Можно планировать</div>
-        <div class="qz-foot"><span class="qz-next">Далее →</span><span>8 вопросов · 2 минуты</span></div>
+      <span class="qz-chip qz-chip-1" id="qzChip">Ответов: 0 из 3</span>
+      <div class="qz-card" id="qzCard">
+        <div class="qz-top"><span id="qzStep">Вопрос 1 из 3</span><span class="qz-pct" id="qzPct">33%</span></div>
+        <div class="qz-bar"><i id="qzBar" style="width:33%"></i></div>
+        <p class="qz-q" id="qzQ">Насколько важен срок запуска?</p>
+        <div id="qzOpts">
+          <button class="qz-opt" type="button" data-v="Критично — нужен вчера"><b></b>Критично — нужен вчера</button>
+          <button class="qz-opt" type="button" data-v="Важно, но есть неделя"><b></b>Важно, но есть неделя</button>
+          <button class="qz-opt" type="button" data-v="Можно планировать"><b></b>Можно планировать</button>
+        </div>
+        <div class="qz-foot"><button class="qz-next" id="qzNext" type="button" disabled>Далее →</button><span>3 вопроса · 30 секунд</span></div>
       </div>
-      <span class="qz-chip qz-chip-2">Готово за 2 минуты</span>
+      <span class="qz-chip qz-chip-2">Без регистрации</span>
       </div>
     </div>
   </div>
@@ -1747,6 +1760,110 @@ h2{margin:0;font:800 clamp(21px,2.3vw,27px)/1.26 var(--sans);letter-spacing:-.01
     window.scrollTo(0, y);
     document.documentElement.scrollTop = y;
   });
+})();
+</script>
+<script>
+(function(){
+  var card = document.getElementById('qzCard');
+  if (!card) return;
+
+  var ENDPOINT = '';               /* сюда URL воркера, когда будет сервер */
+  var TG = 'https://t.me/jeniajeia';
+
+  var STEPS = [
+    { q: 'Насколько важен срок запуска?', opts: ['Критично — нужен вчера', 'Важно, но есть неделя', 'Можно планировать'] },
+    { q: 'Кто ваш респондент?',           opts: ['Крупная корпорация', 'Предприниматель', 'Работник'] },
+    { q: 'Результаты куда направим?',     opts: ['В CRM', 'В Google таблицы', 'На почту'] }
+  ];
+
+  var stepEl = document.getElementById('qzStep');
+  var pctEl  = document.getElementById('qzPct');
+  var barEl  = document.getElementById('qzBar');
+  var qEl    = document.getElementById('qzQ');
+  var optsEl = document.getElementById('qzOpts');
+  var nextEl = document.getElementById('qzNext');
+  var chipEl = document.getElementById('qzChip');
+
+  var step = 0, ans = [];
+
+  function render(){
+    var s = STEPS[step];
+    stepEl.textContent = 'Вопрос ' + (step + 1) + ' из ' + STEPS.length;
+    var pct = Math.round((step + 1) / STEPS.length * 100);
+    pctEl.textContent = pct + '%';
+    barEl.style.width = pct + '%';
+    qEl.textContent = s.q;
+    optsEl.innerHTML = s.opts.map(function(o){
+      return '<button class="qz-opt' + (ans[step] === o ? ' sel' : '') + '" type="button" data-v="' +
+        o.replace(/"/g, '&quot;') + '"><b></b>' + o + '</button>';
+    }).join('');
+    nextEl.textContent = (step === STEPS.length - 1) ? 'Готово ✓' : 'Далее →';
+    nextEl.disabled = !ans[step];
+    chipEl.textContent = 'Ответов: ' + ans.filter(Boolean).length + ' из ' + STEPS.length;
+  }
+
+  optsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.qz-opt');
+    if (!b) return;
+    ans[step] = b.getAttribute('data-v');
+    [].forEach.call(optsEl.children, function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    nextEl.disabled = false;
+    chipEl.textContent = 'Ответов: ' + ans.filter(Boolean).length + ' из ' + STEPS.length;
+  });
+
+  nextEl.addEventListener('click', function(){
+    if (nextEl.disabled) return;
+    if (step < STEPS.length - 1) { step++; render(); return; }
+    submit();
+  });
+
+  function payload(){
+    return {
+      срок: ans[0], респондент: ans[1], результат: ans[2],
+      страница: location.href, время: new Date().toISOString()
+    };
+  }
+
+  function textForTg(){
+    return 'Заявка с квиза на сайте\n' +
+           '1. Срок запуска: ' + ans[0] + '\n' +
+           '2. Респондент: ' + ans[1] + '\n' +
+           '3. Результат: ' + ans[2];
+  }
+
+  function done(via){
+    chipEl.textContent = 'Заявка отправлена';
+    card.innerHTML = '<div class="qz-done"><b>Готово!</b>' +
+      '<p>Ответы ушли Евгении — вернусь в течение дня.</p>' +
+      '<a href="' + TG + '" target="_blank" rel="noopener">Открыть Telegram ↗</a></div>';
+  }
+
+  function submit(){
+    var data = payload();
+    if (!ENDPOINT) {
+      var url = TG + '?text=' + encodeURIComponent(textForTg());
+      window.open(url, '_blank');
+      done('tg');
+      return;
+    }
+    nextEl.disabled = true;
+    nextEl.textContent = 'Отправляю…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      done('api');
+    }).catch(function(){
+      var url = TG + '?text=' + encodeURIComponent(textForTg());
+      window.open(url, '_blank');
+      done('tg');
+    });
+  }
+
+  render();
 })();
 </script>
 </body>
