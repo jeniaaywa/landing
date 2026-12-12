@@ -55,6 +55,30 @@ body{background-color:#dfe3e7;background-image:none}
   padding:22px 24px 26px;position:relative}
 .who{font:900 clamp(28px,4.2vw,52px)/1.02 var(--sans);letter-spacing:-.015em;text-transform:uppercase;color:var(--blue-ink);margin:2px 0 10px}
 .who em{font-style:normal;color:#c81e1e}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0}
+.glitch{position:relative;display:block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  pointer-events:none;text-transform:uppercase;letter-spacing:-.015em;opacity:.9}
+.glitch::before{color:#c81e1e;clip-path:inset(0 0 58% 0);animation:gl1 3.4s infinite steps(1,end)}
+.glitch::after{color:#0b3d91;clip-path:inset(56% 0 0 0);animation:gl2 2.7s infinite steps(1,end)}
+@keyframes gl1{
+  0%,88%,100%{transform:translate(0,0);opacity:0}
+  89%{transform:translate(-3px,-2px);opacity:.85}
+  91%{transform:translate(2px,1px);opacity:.7}
+  93%{transform:translate(-2px,2px);opacity:.9}
+  95%{transform:translate(3px,0);opacity:.6}
+  97%{transform:translate(-1px,-1px);opacity:.8}
+}
+@keyframes gl2{
+  0%,84%,100%{transform:translate(0,0);opacity:0}
+  85%{transform:translate(3px,2px);opacity:.75}
+  87%{transform:translate(-3px,-1px);opacity:.55}
+  90%{transform:translate(2px,2px);opacity:.8}
+  92%{transform:translate(-2px,0);opacity:.5}
+  94%{transform:translate(1px,-2px);opacity:.7}
+}
+@media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after{animation:none;opacity:0}}
 .who-role{display:block;margin-top:16px;font:800 clamp(17px,2vw,26px)/1.2 var(--sans);letter-spacing:-.005em;color:var(--blue);text-transform:uppercase}
 .doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#c81e1e;opacity:.85}
 .act-note{font:12px/1.5 var(--sans);color:var(--blue-ink);background:#f6e7e7;border-left:3px solid var(--yel);
@@ -584,7 +608,7 @@ button.qz-next:not([disabled]):hover{transform:translate(-2px,-2px);box-shadow:6
     <div class="head-txt">
       <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a> / <span>Менеджер маркетплейсов Wildberries</span> / <span>Вопросы и ответы HR</span></nav>
       <div class="reg">Форма 15-К · рег. № 2026/12/11-01 · носитель: веб-страница</div>
-      <h1 class="who">Менеджер маркетплейсов <em>Wildberries</em><span class="who-role">старший менеджер Wildberries · РОП маркетплейсов</span></h1>
+      <h1 class="who glitch" data-text="Ходунова Евгения">Ходунова <em>Евгения</em><span class="sr-only"> — ведущий менеджер маркетплейсов</span></h1>
       <p class="sub-h">Вопрос — ответ: подборка стандартных вопросов HR и мои ответы на них</p>
       <div class="head-links">
         <a class="hlink" href="https://hh.ru/resume/20972a2cff10e49b220039ed1f30444f475662" target="_blank" rel="noopener">Резюме на hh.ru <span aria-hidden="true">↗</span></a>
@@ -599,7 +623,7 @@ button.qz-next:not([disabled]):hover{transform:translate(-2px,-2px);box-shadow:6
     </div>
     <figure class="dossier">
       <div class="dossier-img">
-        <img src="../assets/img/dossier-3x4.jpg" width="440" height="587" alt="">
+        <img src="../assets/img/dossier-3x4.jpg" width="440" height="587" alt="Ведущий менеджер маркетплейсов">
         <span class="stamp">УТВЕРЖДЕНО<small>ГЛ. HR · 11.12.2026</small></span>
       </div>
       <figcaption>Фото 3×4 · прилагается к делу</figcaption>
