@@ -1109,3 +1109,18 @@ html.no-fx .scan{display:none}
 .scream .footer a{color:#d8ff00;text-decoration:none}
 .scream .footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.scream-track{animation:none}}
+
+/* ── Кнопки «вверх / вниз»: правый нижний угол, вертикально ─────── */
+.jumps{position:fixed;right:26px;bottom:26px;z-index:56;display:flex;flex-direction:column;gap:9px}
+.jump{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:rgba(246,242,233,.94);border:1px solid var(--line);color:var(--ink);
+  backdrop-filter:blur(10px);box-shadow:0 2px 0 rgba(0,0,0,.05),0 8px 22px rgba(26,26,20,.14);
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.jump svg{width:20px;height:20px;display:block;transition:transform .18s ease}
+.jump:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.jump:hover svg{transform:translateY(-2px)}
+.jump:active{transform:scale(.96)}
+.jump:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+body.dark-zone .jump{background:rgba(38,39,31,.9);color:var(--paper);border-color:rgba(246,242,233,.26)}
+@media (max-width:760px){.jumps{right:14px;bottom:14px;gap:7px}.jump{width:42px;height:42px}.jump svg{width:17px;height:17px}}
+@media print{.jumps{display:none}}

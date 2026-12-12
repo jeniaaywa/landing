@@ -933,10 +933,31 @@
 
 </main>
 
-<button class="totop" id="totop" type="button" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5.5M5.2 12.3 12 5.5l6.8 6.8" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
+
+<div class="jumps" role="group" aria-label="Навигация по странице">
+  <button class="jump" id="jumpUp" type="button" aria-label="В начало страницы" title="В начало страницы">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <button class="jump" id="jumpDown" type="button" aria-label="К контактам" title="К контактам">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg>
+  </button>
+</div>
 <audio id="track" preload="metadata"></audio>
+<script>
+(function(){
+  var up = document.getElementById('jumpUp');
+  var dn = document.getElementById('jumpDown');
+  if (up) up.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  if (dn) dn.addEventListener('click', function(){
+    var t = document.getElementById('contacts');
+    var y = t ? (t.getBoundingClientRect().top + window.pageYOffset - 70)
+              : document.documentElement.scrollHeight;
+    window.scrollTo({top:y, behavior:'smooth'});
+  });
+})();
+</script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
