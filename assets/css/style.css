@@ -67,14 +67,14 @@ section{position:relative}
 .topbar.dark .cta-top:hover{background:var(--coral);border-color:var(--coral)}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.06em;display:flex;align-items:center;gap:2px}
 .brand i{color:var(--coral);font-style:normal}
-.nav{display:flex;gap:18px;flex:0 0 auto;justify-content:flex-start;margin-right:auto}
+.nav{display:flex;gap:22px;flex:1;justify-content:center}
 .nav a{position:relative;padding:3px 0;opacity:.8;transition:opacity .25s}
 .nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s var(--ease)}
 .nav a:hover{opacity:1}
 .nav a:hover:after{width:100%}
-.nav-n{font:400 9px/1 "Consolas","Courier New",monospace;font-style:normal;letter-spacing:.1em;
-  opacity:.5;margin-right:6px;vertical-align:3px}
-.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-n{font:400 10.5px/1 "Consolas","Courier New",monospace;font-style:normal;letter-spacing:.08em;
+  opacity:.72;margin-right:7px;vertical-align:2px}
+.tools{display:flex;align-items:center;gap:8px}
 .tbtn{
   font:inherit;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   border:1px solid currentColor;border-radius:40px;padding:7px 12px;
