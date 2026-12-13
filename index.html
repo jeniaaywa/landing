@@ -129,12 +129,11 @@
 <header class="topbar" id="topbar">
   <a class="brand" href="#top">ЕХ<i>.</i></a>
   <nav class="nav">
-    <a href="#profile"><i class="nav-n">01</i>Профиль</a>
-    <a href="#digital"><i class="nav-n">02</i>Digital</a>
-    <a href="#cases"><i class="nav-n">04</i>Кейсы</a>
-    <a href="#productwork"><i class="nav-n">07</i>Продукт</a>
-    <a href="#ai"><i class="nav-n">10</i>AI</a>
-      <nav class="secnums" aria-label="Переход к разделу по номеру"><a href="#profile">01</a><a href="#digital">02</a><a href="#forecast">03</a><a href="#cases">04</a><a href="#growth">05</a><a href="#market">06</a><a href="#productwork">07</a><a href="#analytics">08</a><a href="#product">09</a><a href="#ai">10</a><a href="#management">11</a><a href="#archetypes">12</a><a href="#tech">13</a><a href="#mind">14</a><a href="#contacts">15</a></nav>
+    <a href="#profile">Профиль</a>
+    <a href="#digital">Digital</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#productwork">Продукт</a>
+    <a href="#ai">AI</a>
   </nav>
   <nav class="num-index" aria-label="Быстрый переход к блокам">
     <a href="#profile">01</a>
@@ -1107,7 +1106,7 @@
 })();
 </script>
 <script>
-document.querySelectorAll('.secnums a').forEach(function(a){
+document.querySelectorAll('.num-index a').forEach(function(a){
   a.addEventListener('click', function(e){
     var t = document.querySelector(a.getAttribute('href'));
     if (!t) return;
