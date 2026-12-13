@@ -321,24 +321,39 @@
     window.addEventListener('pointerup', () => { down = false; rail.classList.remove('dragging'); });
   });
 
-  /* ---------- 9. звук: плейлист в случайном порядке ---------- */
+  /* ---------- 9. звук: три жанра, плейлист в случайном порядке ---------- */
   const soundBtn = document.getElementById('soundBtn');
   const audio = document.getElementById('track');
+  const genreBtns = [...document.querySelectorAll('.snd-g')];
   if (soundBtn && audio) {
     audio.volume = 0.22;
 
-    const tracks = [
-      'assets/audio/track1.mp3',
-      'assets/audio/track2.mp3',
-      'assets/audio/track3.mp3',
-      'assets/audio/track4.mp3',
-      'assets/audio/track5.mp3',
-      'assets/audio/track6.mp3',
-      'assets/audio/track7.mp3'
-    ];
+    const lists = {
+      jazz: [
+        'assets/audio/jazz/relaxing-jazz.mp3',
+        'assets/audio/jazz/retro-jazz.mp3',
+        'assets/audio/jazz/jazz-music.mp3',
+        'assets/audio/jazz/cool-jazz.mp3'
+      ],
+      techno: [
+        'assets/audio/track1.mp3',
+        'assets/audio/track2.mp3',
+        'assets/audio/track3.mp3',
+        'assets/audio/track4.mp3',
+        'assets/audio/track5.mp3',
+        'assets/audio/track6.mp3',
+        'assets/audio/track7.mp3'
+      ],
+      classic: [
+        'assets/audio/classic/debussy-arabesque.mp3',
+        'assets/audio/classic/debussy-clair-de-lune.mp3',
+        'assets/audio/classic/clair-de-lune-piano.mp3'
+      ]
+    };
 
-    let order = [];   // перемешанный порядок, новый при каждой загрузке страницы
-    let idx = -1;     // какой трек играет сейчас
+    let genre = 'techno';   // жанр по умолчанию — тот плейлист, что играл раньше
+    let order = [];         // перемешанный порядок выбранного жанра
+    let idx = -1;           // какой трек играет сейчас
 
     const shuffle = (list) => {
       const a = list.slice();
@@ -353,10 +368,20 @@
       return a;
     };
 
+    const sndState = soundBtn.querySelector('.snd-s');
     const setOn = (on) => {
-      soundBtn.textContent = on ? '♫ звук: вкл' : '♫ звук: выкл';
+      if (sndState) sndState.textContent = on ? 'вкл' : 'выкл';
+      soundBtn.setAttribute('aria-label', 'Фоновая музыка: ' + (on ? 'включена' : 'выключена'));
       soundBtn.classList.toggle('on', on);
       soundBtn.setAttribute('aria-pressed', String(on));
+    };
+
+    const markGenre = () => {
+      genreBtns.forEach((b) => {
+        const on = b.dataset.genre === genre;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
     };
 
     const playTrack = async (i) => {
@@ -388,7 +413,7 @@
     soundBtn.addEventListener('click', async () => {
       if (audio.paused) {
         if (idx < 0) {
-          order = shuffle(tracks);
+          order = shuffle(lists[genre]);
           await playTrack(0);
         } else {
           try { await audio.play(); setOn(true); } catch (e) { setOn(false); }
@@ -397,6 +422,23 @@
         audio.pause();
         setOn(false);
       }
+    });
+
+    // выбор жанра: включённая музыка сразу переезжает на новый плейлист,
+    // выключенная — просто запоминает жанр до нажатия «звук: вкл»
+    genreBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const g = b.dataset.genre;
+        if (!lists[g] || g === genre) return;
+        genre = g;
+        markGenre();
+        order = [];
+        idx = -1;
+        if (!audio.paused) {
+          order = shuffle(lists[genre]);
+          playTrack(0);
+        }
+      });
     });
   }
 

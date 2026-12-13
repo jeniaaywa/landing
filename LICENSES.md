@@ -54,6 +54,18 @@
 | track5.mp3 | taureon | https://pixabay.com/users/taureon/ | Pixabay Content License |
 | track6.mp3 | vjgalaxy | https://pixabay.com/users/vjgalaxy/ | Pixabay Content License |
 | track7.mp3 | vjgalaxy | https://pixabay.com/users/vjgalaxy/ | Pixabay Content License |
+| jazz/relaxing-jazz.mp3 | atlasaudio | https://pixabay.com/users/atlasaudio/ | Pixabay Content License |
+| jazz/retro-jazz.mp3 | atlasaudio | https://pixabay.com/users/atlasaudio/ | Pixabay Content License |
+| jazz/jazz-music.mp3 | lnplusmusic | https://pixabay.com/users/lnplusmusic/ | Pixabay Content License |
+| jazz/cool-jazz.mp3 | the_mountain | https://pixabay.com/users/the_mountain/ | Pixabay Content License |
+| classic/debussy-arabesque.mp3 | gregorquendel | https://pixabay.com/users/gregorquendel/ | Pixabay Content License |
+| classic/debussy-clair-de-lune.mp3 | gregorquendel | https://pixabay.com/users/gregorquendel/ | Pixabay Content License |
+| classic/clair-de-lune-piano.mp3 | saturn-3-music | https://pixabay.com/users/saturn-3-music/ | Pixabay Content License |
+
+Плейлисты в шапке: **Jazz** — `assets/audio/jazz/` (4 трека), **Techno** — `track1–7.mp3`
+в корне `assets/audio/` (те же, что играли раньше), **Classic** — `assets/audio/classic/`
+(3 трека). Новые файлы перекодированы в 128 кбит/с (оригиналы 256 кбит/с), исходные
+имена Pixabay сохранены в названиях файлов.
 
 ## Буддийские фрагменты (добавлены как фоновые вставки)
 

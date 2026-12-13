@@ -136,7 +136,12 @@
     <a href="#ai">AI</a>
   </nav>
   <div class="tools">
-    <button class="tbtn" id="soundBtn" type="button" aria-pressed="false">♫ звук: выкл</button>
+    <div class="snd-gen" role="group" aria-label="Жанр фоновой музыки">
+      <button class="snd-g" type="button" data-genre="jazz" aria-pressed="false">Jazz</button>
+      <button class="snd-g on" type="button" data-genre="techno" aria-pressed="true">Techno</button>
+      <button class="snd-g" type="button" data-genre="classic" aria-pressed="false">Classic</button>
+    </div>
+    <button class="tbtn" id="soundBtn" type="button" aria-pressed="false" aria-label="Фоновая музыка">♫ <span class="snd-w">звук: </span><span class="snd-s">выкл</span></button>
     <button class="tbtn on" id="fxBtn" type="button" aria-pressed="true">эффекты</button>
     <a class="cta-top" href="#contacts">Контакты</a>
   </div>
