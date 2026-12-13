@@ -52,6 +52,12 @@
     // без requestAnimationFrame: в фоновой вкладке он не тикает, и шапка залипала светлой
     window.addEventListener('scroll', checkDark, { passive: true });
     window.addEventListener('resize', checkDark);
+    window.addEventListener('load', checkDark);
+    // плюс наблюдатель как страховка: сработает и при переходе по якорю, когда scroll-события нет
+    if ('IntersectionObserver' in window) {
+      const ioDark = new IntersectionObserver(checkDark, { rootMargin: '-70px 0px -100% 0px', threshold: 0 });
+      darks.forEach(d => ioDark.observe(d));
+    }
     checkDark();
   }
 
