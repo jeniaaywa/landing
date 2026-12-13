@@ -134,6 +134,24 @@
     <a href="#cases"><i class="nav-n">04</i>Кейсы</a>
     <a href="#productwork"><i class="nav-n">07</i>Продукт</a>
     <a href="#ai"><i class="nav-n">10</i>AI</a>
+      <nav class="secnums" aria-label="Переход к разделу по номеру"><a href="#profile">01</a><a href="#digital">02</a><a href="#forecast">03</a><a href="#cases">04</a><a href="#growth">05</a><a href="#market">06</a><a href="#productwork">07</a><a href="#analytics">08</a><a href="#product">09</a><a href="#ai">10</a><a href="#management">11</a><a href="#archetypes">12</a><a href="#tech">13</a><a href="#mind">14</a><a href="#contacts">15</a></nav>
+  </nav>
+  <nav class="num-index" aria-label="Быстрый переход к блокам">
+    <a href="#profile">01</a>
+    <a href="#digital">02</a>
+    <a href="#forecast">03</a>
+    <a href="#cases">04</a>
+    <a href="#growth">05</a>
+    <a href="#market">06</a>
+    <a href="#productwork">07</a>
+    <a href="#analytics">08</a>
+    <a href="#product">09</a>
+    <a href="#ai">10</a>
+    <a href="#management">11</a>
+    <a href="#archetypes">12</a>
+    <a href="#tech">13</a>
+    <a href="#mind">14</a>
+    <a href="#contacts">15</a>
   </nav>
   <div class="tools">
     <div class="snd-gen" role="group" aria-label="Жанр фоновой музыки">
@@ -1066,6 +1084,25 @@
     var y = t ? (t.getBoundingClientRect().top + window.pageYOffset - 70)
               : document.documentElement.scrollHeight;
     window.scrollTo({top:y, behavior:'smooth'});
+  });
+})();
+</script>
+<script>
+(function(){
+  var idx = document.querySelector('.num-index');
+  if (!idx) return;
+  idx.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    e.preventDefault();
+    var bar = document.querySelector('.topbar');
+    var off = (bar ? bar.offsetHeight : 0) + 10;
+    var y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - off);
+    var html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    html.scrollTop = y;
+    html.style.scrollBehavior = prev;
   });
 })();
 </script>
