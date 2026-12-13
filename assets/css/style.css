@@ -1124,3 +1124,11 @@ html.no-fx .scan{display:none}
 body.dark-zone .jump{background:rgba(38,39,31,.9);color:var(--paper);border-color:rgba(246,242,233,.26)}
 @media (max-width:760px){.jumps{right:14px;bottom:14px;gap:7px}.jump{width:42px;height:42px}.jump svg{width:17px;height:17px}}
 @media print{.jumps{display:none}}
+
+/* метки-пиктограммы в карточках блока 04 и «приз» на карте */
+.gi-pin{position:absolute;right:14px;top:-24px;width:36px;height:46px;z-index:2;
+  filter:drop-shadow(0 4px 8px rgba(74,52,30,.26))}
+.gi h4{padding-right:34px}
+.mp-prize{position:absolute;left:3%;top:82%;width:clamp(56px,5.6vw,92px);z-index:1;
+  filter:drop-shadow(0 8px 18px rgba(74,52,30,.22))}
+@media (max-width:760px){.gi-pin{width:28px;height:36px;right:9px;top:-18px}.mp-prize{width:clamp(44px,12vw,64px);top:88%}}
