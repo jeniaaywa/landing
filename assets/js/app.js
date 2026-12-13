@@ -41,9 +41,7 @@
     // шапка тёмная, пока её полосу перекрывает тёмный блок;
     // считаем по позициям, а не по IntersectionObserver: observer снимал класс,
     // когда из зоны выходил любой другой тёмный блок, и над следующим шапка светлела
-    let rafDark = 0;
     const checkDark = () => {
-      rafDark = 0;
       const band = 70;
       const on = darks.some(d => {
         const r = d.getBoundingClientRect();
@@ -51,9 +49,9 @@
       });
       topbar.classList.toggle('dark', on);
     };
-    const queueDark = () => { if (!rafDark) rafDark = requestAnimationFrame(checkDark); };
-    window.addEventListener('scroll', queueDark, { passive: true });
-    window.addEventListener('resize', queueDark);
+    // без requestAnimationFrame: в фоновой вкладке он не тикает, и шапка залипала светлой
+    window.addEventListener('scroll', checkDark, { passive: true });
+    window.addEventListener('resize', checkDark);
     checkDark();
   }
 
