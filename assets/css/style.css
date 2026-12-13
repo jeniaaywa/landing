@@ -163,10 +163,14 @@ p{margin:0}
 /* 04 growth */
 .s-growth{
   background:
+    radial-gradient(58% 42% at 6% 14%,rgba(212,85,58,.14),transparent 62%),
+    radial-gradient(46% 38% at 94% 8%,rgba(224,160,60,.18),transparent 66%),
+    radial-gradient(52% 44% at 88% 78%,rgba(212,85,58,.10),transparent 64%),
+    radial-gradient(56% 46% at 12% 88%,rgba(109,132,85,.14),transparent 66%),
     repeating-linear-gradient(0deg,rgba(168,87,54,.028) 0 1px,transparent 1px 4px),
     repeating-linear-gradient(90deg,rgba(168,87,54,.02) 0 1px,transparent 1px 5px),
     radial-gradient(120% 80% at 50% 30%,rgba(255,252,244,.55),transparent 70%),
-    linear-gradient(180deg,#eaf1e6 0%,#f4eeda 48%,#f2e6ce 100%);
+    linear-gradient(180deg,#e9f0e4 0%,#f6efd9 48%,#f3e3c6 100%);
   color:var(--ink);overflow:hidden;position:relative;
   padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,100px);
 }
@@ -198,6 +202,11 @@ p{margin:0}
 @keyframes gdraw{to{stroke-dashoffset:0}}
 @keyframes gfade{to{opacity:1}}
 .s-growth .wrap{position:relative;z-index:1}
+.s-growth::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 30% 46%,rgba(224,160,60,.16),transparent 70%),
+    radial-gradient(34% 26% at 70% 38%,rgba(212,85,58,.13),transparent 72%),
+    radial-gradient(30% 24% at 52% 72%,rgba(109,132,85,.14),transparent 70%)}
 .grow-lead{max-width:88ch;margin-bottom:clamp(30px,4vw,54px)}
 .grow-lead p{margin:0 0 12px;font-size:clamp(14px,1.35vw,18px);line-height:1.65;color:#43443b}
 .grow-lead p:last-child{margin-bottom:0}
@@ -1125,10 +1134,22 @@ body.dark-zone .jump{background:rgba(38,39,31,.9);color:var(--paper);border-colo
 @media (max-width:760px){.jumps{right:14px;bottom:14px;gap:7px}.jump{width:42px;height:42px}.jump svg{width:17px;height:17px}}
 @media print{.jumps{display:none}}
 
-/* метки-пиктограммы в карточках блока 04 и «приз» на карте */
-.gi-pin{position:absolute;right:14px;top:-24px;width:36px;height:46px;z-index:2;
-  filter:drop-shadow(0 4px 8px rgba(74,52,30,.26))}
-.gi h4{padding-right:34px}
-.mp-prize{position:absolute;left:3%;top:82%;width:clamp(56px,5.6vw,92px);z-index:1;
-  filter:drop-shadow(0 8px 18px rgba(74,52,30,.22))}
-@media (max-width:760px){.gi-pin{width:28px;height:36px;right:9px;top:-18px}.mp-prize{width:clamp(44px,12vw,64px);top:88%}}
+/* «приз» и картины-экспедиция в блоке 04 */
+.mp-prize{position:absolute;left:14%;top:82%;width:clamp(70px,6.4vw,112px);z-index:2;
+  filter:drop-shadow(0 10px 22px rgba(74,52,30,.26))}
+.ga-art{position:absolute;margin:0;z-index:1;width:clamp(96px,8.2vw,158px);
+  background:#fdf6e6;padding:5px;border:1px solid rgba(140,90,50,.35);
+  box-shadow:0 12px 26px rgba(74,52,30,.24),0 2px 0 rgba(255,255,255,.7) inset;
+  transition:transform .35s ease}
+.ga-art img{display:block;width:100%;height:auto;filter:saturate(1.06) contrast(1.03)}
+.ga-art1{left:1.5%;top:29%;transform:rotate(-6deg)}
+.ga-art2{left:35%;top:41%;transform:rotate(3deg);width:clamp(64px,5.6vw,104px)}
+.ga-art3{right:1.5%;top:31%;transform:rotate(5deg)}
+.ga-art4{left:1.5%;top:71%;transform:rotate(4deg)}
+.ga-art5{right:2.5%;top:73%;transform:rotate(-5deg)}
+.ga-art6{right:36%;top:88%;transform:rotate(-2deg);width:clamp(58px,5vw,92px)}
+.ga-art7{left:58%;top:34%;transform:rotate(4deg);width:clamp(72px,6vw,112px)}
+.ga-art8{left:20%;top:35%;transform:rotate(-4deg);width:clamp(66px,5.4vw,100px)}
+.ga-art:hover{transform:rotate(0) scale(1.04)}
+@media (max-width:1100px){.ga-art,.mp-prize{display:none}}
+
