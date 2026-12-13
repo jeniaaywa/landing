@@ -85,8 +85,6 @@ section{position:relative}
 .tbtn.on{opacity:1;background:var(--ink);color:var(--paper)}
 .topbar.dark .tbtn.on{background:var(--paper);color:var(--graphite)}
 
-}
-
 /* жанры фоновой музыки: Jazz | Techno | Classic */
 .snd-gen{display:flex;align-items:center;border:1px solid currentColor;border-radius:40px;overflow:hidden}
 .snd-g{
