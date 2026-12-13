@@ -1165,12 +1165,12 @@ body.dark-zone .jump{background:rgba(38,39,31,.9);color:var(--paper);border-colo
 
 /* ── 04: путь героя + алхимия, компактная современная вёрстка ────── */
 .alchemy{position:relative;z-index:2;margin:clamp(6px,1.6vw,20px) 0 clamp(38px,4.6vw,64px);
-  padding:clamp(18px,2.4vw,34px) clamp(16px,2.6vw,38px) clamp(96px,11vw,150px);
+  padding:clamp(18px,2.4vw,34px) clamp(16px,2.6vw,38px);
   background:url(../img/alch-paper.jpg) center/cover no-repeat;
   isolation:isolate}
 .alchemy::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(253,246,230,.72),rgba(253,246,230,.62) 40%,rgba(253,246,230,.72))}
-.alch-flask-wrap{position:absolute;right:2.5%;top:50%;transform:translateY(-50%);
+.alch-flask-wrap{position:absolute;right:2.5%;top:44%;transform:translateY(-50%);
   width:clamp(210px,22vw,330px);z-index:1;pointer-events:none}
 .alch-flask{display:block;width:100%;height:auto;opacity:1}
 .alch-bub{position:absolute;left:50%;bottom:76%;border-radius:50%;pointer-events:none;
@@ -1233,9 +1233,62 @@ body.dark-zone .jump{background:rgba(38,39,31,.9);color:var(--paper);border-colo
 
 .mp-prize{position:absolute;left:12%;top:80%;width:clamp(64px,6vw,104px);z-index:1;
   filter:drop-shadow(0 8px 18px rgba(74,52,30,.22));pointer-events:none;opacity:.9}
-.s-growth > .mp-mts{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(160px,20vw,320px);opacity:.55;z-index:0}
+.s-growth > .mp-mts{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:.55;z-index:0}
 .s-growth > .mp-island,.s-growth > .mp-ship,.s-growth > .mp-waves,
 .s-growth > .mp-compass,.s-growth > .mp-whale,.s-growth > .mp-deco,
 .s-growth > .mp-prize,.s-growth > .trail-line{z-index:0;opacity:.6}
 .s-growth > .trail-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (max-width:900px){.mp-mts,.mp-island,.mp-ship,.mp-waves,.mp-compass,.mp-whale,.mp-prize,.mp-deco{display:none}}
+
+/* ══ 02a ПРОГНОЗЫ: тёмная лента гипотез между блоками 02 и 03 ══ */
+.s-forecast{background:#171a2e;color:var(--paper);overflow:hidden;padding-top:0;isolation:isolate}
+.s-forecast:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url(../img/redon-2.jpg) center 34%/cover no-repeat;opacity:1}
+.s-forecast:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,18,38,.86) 0%,rgba(15,18,38,.66) 42%,rgba(15,18,38,.88) 100%)}
+.s-forecast > .wrap,.s-forecast > .fc-strip{position:relative;z-index:2}
+.fc-strip{position:relative;background:var(--mango);color:#1a1b16;overflow:hidden;
+  transform:rotate(-1deg) scale(1.03);transform-origin:center}
+.fc-track{display:flex;gap:20px;padding:7px 0;white-space:nowrap;width:max-content;
+  animation:fcRun 32s linear infinite;
+  font:800 11px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.fc-track span{display:inline-flex;align-items:center;gap:20px}
+.fc-track span:after{content:"◆";font-size:7px;opacity:.55}
+@keyframes fcRun{to{transform:translateX(-50%)}}
+.fc-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:6%;align-items:start;
+  margin:clamp(34px,4.4vw,64px) 0 clamp(26px,3.2vw,44px)}
+.fc-head .num{color:var(--mango)}
+.fc-head .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(246,242,233,.55);font-weight:700}
+.fc-head h2{margin:10px 0 0;color:var(--paper)}
+.fc-head h2 em{color:var(--mango)}
+.fc-head .intro{font-size:clamp(15px,1.35vw,18px);line-height:1.6;
+  color:rgba(246,242,233,.66);max-width:56ch;margin:18px 0 0}
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(246,242,233,.16);border:1px solid rgba(246,242,233,.16);
+  backdrop-filter:blur(3px)}
+.fc-card{background:rgba(14,17,34,.62);padding:clamp(18px,2vw,28px);
+  display:flex;flex-direction:column;gap:10px;transition:background .3s var(--ease)}
+.fc-card:hover{background:rgba(24,28,52,.72)}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fc-date{font-family:Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.06em;
+  color:rgba(246,242,233,.6)}
+.fc-tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  padding:4px 8px;border-radius:2px;background:rgba(246,242,233,.12);color:var(--paper)}
+.fc-tag.hit{background:var(--mango);color:#1a1b16}
+.fc-card h3{margin:0;font-size:clamp(15px,1.4vw,18px);line-height:1.25;letter-spacing:-.02em;color:var(--paper)}
+.fc-card p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(246,242,233,.62)}
+.fc-proof{margin-top:auto;padding-top:10px;border-top:1px dashed rgba(246,242,233,.2);
+  font-size:11.5px;color:rgba(246,242,233,.5)}
+.fc-proof b{color:var(--mango);font-weight:700}
+.fc-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(24px,3vw,38px)}
+.fc-btn{display:inline-flex;align-items:center;gap:10px;background:var(--mango);color:#1a1b16;
+  font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;
+  border-radius:40px;transition:transform .25s var(--ease),background .25s}
+.fc-btn:hover{transform:translateX(3px);background:#efb24a}
+.fc-note{font-size:12px;color:rgba(246,242,233,.5);max-width:46ch}
+@media(max-width:900px){
+  .fc-head{grid-template-columns:1fr;gap:18px}
+  .fc-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.fc-track{animation:none}}

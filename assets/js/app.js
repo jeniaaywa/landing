@@ -38,13 +38,23 @@
   const topbar = document.getElementById('topbar');
   const darks = [...document.querySelectorAll('.on-dark, .s-final')];
   if (darks.length) {
-    const ioDark = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) topbar.classList.add('dark');
-        else if (!darks.some(d => d.getBoundingClientRect().top < 70 && d.getBoundingClientRect().bottom > 70)) topbar.classList.remove('dark');
+    // шапка тёмная, пока её полосу перекрывает тёмный блок;
+    // считаем по позициям, а не по IntersectionObserver: observer снимал класс,
+    // когда из зоны выходил любой другой тёмный блок, и над следующим шапка светлела
+    let rafDark = 0;
+    const checkDark = () => {
+      rafDark = 0;
+      const band = 70;
+      const on = darks.some(d => {
+        const r = d.getBoundingClientRect();
+        return r.top <= band && r.bottom >= band;
       });
-    }, { rootMargin: '-60px 0px -80% 0px', threshold: 0 });
-    darks.forEach(d => ioDark.observe(d));
+      topbar.classList.toggle('dark', on);
+    };
+    const queueDark = () => { if (!rafDark) rafDark = requestAnimationFrame(checkDark); };
+    window.addEventListener('scroll', queueDark, { passive: true });
+    window.addEventListener('resize', queueDark);
+    checkDark();
   }
 
   /* ---------- 4. появление блоков ---------- */
@@ -354,6 +364,7 @@
     let genre = 'techno';   // жанр по умолчанию — тот плейлист, что играл раньше
     let order = [];         // перемешанный порядок выбранного жанра
     let idx = -1;           // какой трек играет сейчас
+    const LAST_KEY = 'aywa_last_track';   // трек прошлого включения, чтобы не повторялся после перезагрузки
 
     const shuffle = (list) => {
       const a = list.slice();
@@ -364,6 +375,18 @@
       // новый круг не начинается с трека, которым закончился предыдущий
       if (a.length > 1 && a[0] === list[list.length - 1]) {
         [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]];
+      }
+      return a;
+    };
+
+    // стартовый трек: случайный и не тот, что звучал в прошлое включение
+    const startOrder = (list) => {
+      const a = shuffle(list);
+      let last = '';
+      try { last = sessionStorage.getItem(LAST_KEY) || ''; } catch (e) {}
+      if (a.length > 1 && a[0] === last) {
+        const j = 1 + Math.floor(Math.random() * (a.length - 1));
+        [a[0], a[j]] = [a[j], a[0]];
       }
       return a;
     };
@@ -387,6 +410,7 @@
     const playTrack = async (i) => {
       idx = i;
       audio.src = order[idx];
+      try { sessionStorage.setItem(LAST_KEY, order[idx]); } catch (e) {}
       soundBtn.title = 'трек ' + (idx + 1) + ' из ' + order.length;
       try {
         await audio.play();
@@ -413,7 +437,7 @@
     soundBtn.addEventListener('click', async () => {
       if (audio.paused) {
         if (idx < 0) {
-          order = shuffle(lists[genre]);
+          order = startOrder(lists[genre]);
           await playTrack(0);
         } else {
           try { await audio.play(); setOn(true); } catch (e) { setOn(false); }
@@ -435,7 +459,7 @@
         order = [];
         idx = -1;
         if (!audio.paused) {
-          order = shuffle(lists[genre]);
+          order = startOrder(lists[genre]);
           playTrack(0);
         }
       });
