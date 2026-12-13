@@ -136,7 +136,6 @@
     <a href="#ai"><i class="nav-n">10</i>AI</a>
   </nav>
   <div class="tools">
-    <button class="tbtn" id="secBtn" type="button" aria-expanded="false" aria-controls="secMenu">разделы</button>
     <div class="snd-gen" role="group" aria-label="Жанр фоновой музыки">
       <button class="snd-g" type="button" data-genre="jazz" aria-pressed="false">Jazz</button>
       <button class="snd-g on" type="button" data-genre="techno" aria-pressed="true">Techno</button>
@@ -144,28 +143,9 @@
     </div>
     <button class="tbtn" id="soundBtn" type="button" aria-pressed="false" aria-label="Фоновая музыка">♫ <span class="snd-w">звук: </span><span class="snd-s">выкл</span></button>
     <button class="tbtn on" id="fxBtn" type="button" aria-pressed="true">эффекты</button>
-    <a class="cta-top" href="#contacts">Контакты</a>
   </div>
 </header>
 
-<div class="secmenu" id="secMenu" hidden>
-  <div class="secmenu-h">Разделы страницы</div>
-    <a href="#profile"><i>01</i>Профессиональный профиль</a>
-    <a href="#digital"><i>02</i>E-commerce и digital</a>
-    <a href="#forecast"><i>03</i>Прогнозы и новости</a>
-    <a href="#cases"><i>04</i>Кейсы и результаты</a>
-    <a href="#growth"><i>05</i>Growth Marketing</a>
-    <a href="#market"><i>06</i>Маркетплейсы</a>
-    <a href="#productwork"><i>07</i>Продуктовая разработка</a>
-    <a href="#analytics"><i>08</i>Аналитика и исследования</a>
-    <a href="#product"><i>09</i>Продуктовое проектирование</a>
-    <a href="#ai"><i>10</i>AI и автоматизация</a>
-    <a href="#management"><i>11</i>Управление</a>
-    <a href="#archetypes"><i>12</i>Архетипический анализ</a>
-    <a href="#tech"><i>13</i>Технический профиль</a>
-    <a href="#mind"><i>14</i>Другая оптика</a>
-    <a href="#contacts"><i>15</i>Контакты</a>
-</div>
 
 
 <main id="top">
@@ -1087,38 +1067,6 @@
               : document.documentElement.scrollHeight;
     window.scrollTo({top:y, behavior:'smooth'});
   });
-})();
-</script>
-<script>
-(function(){
-  var btn = document.getElementById('secBtn'), menu = document.getElementById('secMenu');
-  if (!btn || !menu) return;
-  function close(){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); }
-  function open(){ menu.hidden = false; btn.setAttribute('aria-expanded','true'); }
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    menu.hidden ? open() : close();
-  });
-  menu.addEventListener('click', function(e){
-    var a = e.target.closest('a'); if (!a) return;
-    e.preventDefault();
-    var t = document.querySelector(a.getAttribute('href'));
-    if (t){
-      var bar = document.querySelector('.topbar');
-      var off = (bar ? bar.offsetHeight : 0) + 10;
-      var y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - off);
-      var html = document.documentElement, prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      window.scrollTo(0, y);
-      html.scrollTop = y;
-      html.style.scrollBehavior = prev;
-    }
-    close();
-  });
-  document.addEventListener('click', function(e){
-    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close();
-  });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
 })();
 </script>
 <script src="assets/js/app.js"></script>

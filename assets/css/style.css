@@ -67,14 +67,14 @@ section{position:relative}
 .topbar.dark .cta-top:hover{background:var(--coral);border-color:var(--coral)}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.06em;display:flex;align-items:center;gap:2px}
 .brand i{color:var(--coral);font-style:normal}
-.nav{display:flex;gap:22px;flex:1;justify-content:center}
+.nav{display:flex;gap:18px;flex:0 0 auto;justify-content:flex-start;margin-right:auto}
 .nav a{position:relative;padding:3px 0;opacity:.8;transition:opacity .25s}
 .nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s var(--ease)}
 .nav a:hover{opacity:1}
 .nav a:hover:after{width:100%}
 .nav-n{font:400 9px/1 "Consolas","Courier New",monospace;font-style:normal;letter-spacing:.1em;
   opacity:.5;margin-right:6px;vertical-align:3px}
-.tools{display:flex;align-items:center;gap:8px}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
 .tbtn{
   font:inherit;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   border:1px solid currentColor;border-radius:40px;padding:7px 12px;
@@ -85,20 +85,6 @@ section{position:relative}
 .tbtn.on{opacity:1;background:var(--ink);color:var(--paper)}
 .topbar.dark .tbtn.on{background:var(--paper);color:var(--graphite)}
 
-/* панель «разделы страницы» */
-.secmenu{position:fixed;top:64px;right:28px;z-index:59;background:var(--paper);color:var(--ink);
-  border:1px solid var(--line);box-shadow:0 24px 60px rgba(20,25,40,.18);
-  padding:10px;min-width:300px;max-width:min(92vw,360px);max-height:min(72vh,560px);overflow:auto}
-.secmenu[hidden]{display:none}
-.secmenu-h{font:700 9.5px/1 "Consolas","Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;
-  opacity:.45;padding:4px 9px 10px}
-.secmenu a{display:flex;gap:10px;align-items:baseline;padding:7px 9px;color:inherit;text-decoration:none;
-  font-size:13px;line-height:1.3;opacity:.85;transition:background .18s,opacity .18s}
-.secmenu a:hover,.secmenu a:focus-visible{opacity:1;background:rgba(20,25,40,.06)}
-.secmenu i{font-style:normal;font-family:"Consolas","Courier New",monospace;font-size:10px;
-  letter-spacing:.12em;opacity:.45;min-width:22px}
-@media (max-width:900px){
-  .secmenu{right:12px;left:12px;min-width:0;max-width:none;top:auto;bottom:12px;max-height:60vh}
 }
 
 /* жанры фоновой музыки: Jazz | Techno | Classic */
